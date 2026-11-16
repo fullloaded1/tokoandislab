@@ -677,9 +677,9 @@ export default function ProductDetailClient({
 
               {/* Related 1 */}
               <div className="shrink-0 flex flex-col items-center gap-3">
-                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-slate-50 border border-slate-100 p-2 sm:p-4 relative hover:border-blue-300 transition-colors cursor-pointer" onClick={() => window.location.href = `/katalog/${relatedProducts[0].slug}`}>
+                <Link href={`/katalog/${relatedProducts[0].slug}`} className="block w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-slate-50 border border-slate-100 p-2 sm:p-4 relative hover:border-blue-300 transition-colors">
                   <Image src={relatedProducts[0].image} fill className="object-contain mix-blend-multiply" alt="Rel 1" />
-                </div>
+                </Link>
                 <span className="text-xs font-bold text-slate-500 truncate w-24 text-center">{relatedProducts[0].model || relatedProducts[0].brand}</span>
               </div>
 
@@ -690,9 +690,9 @@ export default function ProductDetailClient({
 
                   {/* Related 2 */}
                   <div className="shrink-0 flex flex-col items-center gap-3">
-                    <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-slate-50 border border-slate-100 p-2 sm:p-4 relative hover:border-blue-300 transition-colors cursor-pointer" onClick={() => window.location.href = `/katalog/${relatedProducts[1].slug}`}>
+                    <Link href={`/katalog/${relatedProducts[1].slug}`} className="block w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-slate-50 border border-slate-100 p-2 sm:p-4 relative hover:border-blue-300 transition-colors">
                       <Image src={relatedProducts[1].image} fill className="object-contain mix-blend-multiply" alt="Rel 2" />
-                    </div>
+                    </Link>
                     <span className="text-xs font-bold text-slate-500 truncate w-24 text-center">{relatedProducts[1].model || relatedProducts[1].brand}</span>
                   </div>
                 </>

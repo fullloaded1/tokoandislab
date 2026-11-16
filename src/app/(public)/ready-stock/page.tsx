@@ -88,17 +88,22 @@ function getProductMinPrice(product: ReturnType<typeof serializeProductDecimals>
 }
 
 export default async function ReadyStockPage() {
-  const allProducts = (await prisma.product.findMany({
-    where: {
-      isReadyStock: true,
-    },
-    include: {
-      variants: true,
-    },
-    orderBy: {
-      price: "asc",
-    },
-  })).map(serializeProductDecimals);
+  let allProducts: any[] = [];
+  try {
+    allProducts = (await prisma.product.findMany({
+      where: {
+        isReadyStock: true,
+      },
+      include: {
+        variants: true,
+      },
+      orderBy: {
+        price: "asc",
+      },
+    })).map(serializeProductDecimals);
+  } catch (error) {
+    console.error("Failed to fetch ready stock products:", error);
+  }
 
   const products = getGroupedProducts(allProducts).sort((a, b) => {
     const aMin = getProductMinPrice(a);
@@ -193,6 +198,20 @@ export default async function ReadyStockPage() {
                 ⬇ Edisi M3
               </a>
             </div>
+          </div>
+
+          {/* Cut-off Alert Pengiriman Akhir Tahun */}
+          <div className="mt-6 pt-4 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="flex items-center gap-2 text-slate-200">
+              <span className="flex h-2 w-2 rounded-full bg-amber-400"></span>
+              <span><strong>Jadwal Cut-Off Ekspedisi Akhir Tahun:</strong> Luar Jawa maks <strong>15 Des</strong> • Pulau Jawa maks <strong>22 Des</strong> (agar BAST &amp; Faktur Pajak terbit sebelum tutup buku).</span>
+            </div>
+            <Link
+              href="/promo-akhir-tahun"
+              className="text-emerald-300 hover:text-white font-semibold underline decoration-emerald-400/50 transition-colors"
+            >
+              Lihat Ketentuan Lengkap &rarr;
+            </Link>
           </div>
         </div>
       </div>

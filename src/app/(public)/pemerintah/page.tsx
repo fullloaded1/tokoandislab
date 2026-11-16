@@ -58,18 +58,23 @@ export const metadata = {
 };
 
 export default async function PemerintahPage() {
-  const allProducts = (await prisma.product.findMany({
-    where: {
-      isReadyStock: true,
-      isRequestPricing: false,
-    },
-    include: {
-      variants: true,
-    },
-    orderBy: {
-      price: "asc",
-    },
-  })).map(serializeProductDecimals);
+  let allProducts: any[] = [];
+  try {
+    allProducts = (await prisma.product.findMany({
+      where: {
+        isReadyStock: true,
+        isRequestPricing: false,
+      },
+      include: {
+        variants: true,
+      },
+      orderBy: {
+        price: "asc",
+      },
+    })).map(serializeProductDecimals);
+  } catch (error) {
+    console.error("Failed to fetch pemerintah products:", error);
+  }
 
   const products = getGroupedProducts(allProducts).sort((a, b) => Number(a.price) - Number(b.price));
 

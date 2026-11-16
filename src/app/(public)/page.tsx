@@ -239,12 +239,12 @@ export default async function HomePage() {
                 {/* Right: CTAs */}
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                   <a
-                    href="/downloads/katalog-promo-akhir-tahun-m3.pdf"
-                    download="katalog-promo-akhir-tahun-m3.pdf"
+                    href="/downloads/Katalog-Promo-Akhir-Tahun-AndisLab-2026.pdf"
+                    download="Katalog-Promo-Akhir-Tahun-AndisLab-2026.pdf"
                     className="inline-flex items-center gap-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200"
                   >
                     <FileText className="h-4 w-4 text-cyan-300" />
-                    Unduh Katalog PDF
+                    Unduh Katalog PDF (1.6 MB)
                   </a>
                   <Link
                     href="/promo-akhir-tahun"

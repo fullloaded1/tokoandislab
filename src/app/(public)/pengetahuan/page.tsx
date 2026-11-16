@@ -29,7 +29,12 @@ export const metadata: Metadata = {
 };
 
 export default async function PengetahuanHubPage() {
-  const articlesCount = await prisma.article.count({ where: { published: true } });
+  let articlesCount = 0;
+  try {
+    articlesCount = await prisma.article.count({ where: { published: true } });
+  } catch (error) {
+    console.error("Failed to count articles:", error);
+  }
 
   const breadcrumbs = getBreadcrumbListSchema([
     { name: "Beranda", url: "/" },

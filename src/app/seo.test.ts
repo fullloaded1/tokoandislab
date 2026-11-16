@@ -17,12 +17,14 @@ import { metadata as syaratMetadata } from './(public)/syarat-ketentuan/page';
 import { metadata as checkoutMetadata } from './(public)/checkout/page';
 import { metadata as taitecMetadata } from './(public)/taitec/page';
 import { metadata as yamatoMetadata } from './(public)/yamato/page';
+import { metadata as infitekMetadata } from './(public)/infitek/page';
 
 describe('SEO Metadata & OpenGraph Verification', () => {
   it('root layout has valid metadataBase and OpenGraph fallback', () => {
     expect(rootMetadata.metadataBase?.toString()).toBe('https://www.andislab.com/');
     expect(rootMetadata.openGraph?.images).toBeDefined();
-    expect(rootMetadata.alternates?.canonical).toBe('https://www.andislab.com');
+    // Root layout deliberately omits blanket canonical to prevent Next.js canonical cascade inheritance
+    expect(rootMetadata.alternates?.canonical).toBeUndefined();
   });
 
   it('all primary public pages have canonical alternates defined', async () => {
@@ -38,11 +40,12 @@ describe('SEO Metadata & OpenGraph Verification', () => {
     expect(checkoutMetadata.alternates?.canonical).toBe('/checkout');
     expect(taitecMetadata.alternates?.canonical).toBe('/taitec');
     expect(yamatoMetadata.alternates?.canonical).toBe('/yamato');
+    expect(infitekMetadata.alternates?.canonical).toBe('/infitek');
   });
 
   it('all key landing pages have explicit OpenGraph and Twitter tags', async () => {
     const katalogMetadata = await generateKatalogMetadata({ searchParams: Promise.resolve({}) } as any);
-    const pages = [homeMetadata, katalogMetadata, readyStockMetadata, pemerintahMetadata, daihanMetadata, promoMerdekaMetadata, taitecMetadata, yamatoMetadata];
+    const pages = [homeMetadata, katalogMetadata, readyStockMetadata, pemerintahMetadata, daihanMetadata, promoMerdekaMetadata, taitecMetadata, yamatoMetadata, infitekMetadata];
     for (const pageMeta of pages) {
       expect(pageMeta.openGraph).toBeDefined();
       expect(pageMeta.openGraph?.title).toBeTruthy();

@@ -41,6 +41,11 @@ const getArticle = cache(async (slug: string) => {
 
 // Override SEO title & meta description per slug (di luar excerpt DB).
 const ARTICLE_SEO: Record<string, { title: string; description: string }> = {
+  "panduan-memilih-autoclave-oven-laboratorium-ready-stock": {
+    title: "Panduan Memilih Autoclave & Oven Laboratorium Ready Stock 2026",
+    description:
+      "Panduan teknis pengadaan autoclave dan drying oven laboratorium akhir tahun: perbandingan kapasitas liter, sistem bejana tekan, sertifikasi KAN, dan dokumen SPJ.",
+  },
   "strategi-penyerapan-anggaran-alat-laboratorium-akhir-tahun": {
     title: "Strategi Penyerapan Sisa Anggaran Alat Laboratorium Akhir Tahun 2026",
     description:

@@ -91,13 +91,18 @@ const faqSchema = {
 };
 
 export default async function DaihanLabtechPage() {
-  const allProducts = (
-    await prisma.product.findMany({
-      where: { category: "daihan-labtech" },
-      include: { variants: true },
-      orderBy: { price: "asc" },
-    })
-  ).map(serializeProductDecimals);
+  let allProducts: any[] = [];
+  try {
+    allProducts = (
+      await prisma.product.findMany({
+        where: { category: "daihan-labtech" },
+        include: { variants: true },
+        orderBy: { price: "asc" },
+      })
+    ).map(serializeProductDecimals);
+  } catch (error) {
+    console.error("Failed to fetch Daihan products:", error);
+  }
 
   const daihanProducts = getGroupedProducts(allProducts).sort(
     (a, b) => Number(a.price) - Number(b.price)

@@ -41,7 +41,7 @@ export default function PublicLayout({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
       />
       <Navbar />
-      <main className="min-h-screen bg-white pb-12">
+      <main className="min-h-screen bg-white pt-24 sm:pt-28 lg:pt-32 pb-12">
         {children}
       </main>
       <Footer />
