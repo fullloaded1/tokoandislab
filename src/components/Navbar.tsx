@@ -111,7 +111,7 @@ export default function Navbar() {
                 />
               </Link>
               <span className="hidden 2xl:inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200/80 px-2.5 py-1 text-[11px] font-bold text-blue-700 tracking-tight shadow-2xs shrink-0">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-600 animate-pulse"></span>
+                <span className="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
                 Distributor e-Katalog
               </span>
             </div>
@@ -359,10 +359,7 @@ export default function Navbar() {
                 }}
                 className="group inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-600 px-3 xl:px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-500/25 transition-all duration-200 ease-[var(--ease-out)] hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] active:scale-[0.98] shrink-0 cursor-pointer"
               >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
-                </span>
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
                 <Phone className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:scale-110" />
                 <span>Hubungi Sales</span>
               </button>
@@ -462,7 +459,7 @@ export default function Navbar() {
               }`}
             >
               <span>Ready Stock (Siap Kirim)</span>
-              <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span className="flex h-2 w-2 rounded-full bg-emerald-500"></span>
             </Link>
             <Link
               href="/pemerintah"

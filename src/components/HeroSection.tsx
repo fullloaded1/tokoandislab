@@ -323,14 +323,14 @@ export default function HeroSection({}: HeroSectionProps) {
   };
 
   return (
-    <section className="w-full relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 pt-6 pb-16 border-b border-slate-200/60">
+    <section className="w-full relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-50/50 pt-3 pb-12 border-b border-slate-200/60">
       {/* Subtle scientific coordinate grid watermark */}
-      <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <AntiIndentBadge variant="banner" showConsultText={true} className="mb-6 w-full" />
+        <AntiIndentBadge variant="banner" showConsultText={true} className="mb-4 w-full" />
 
-        {/* E-Commerce Banner Slider - Studio Glass Framework */}
+        {/* E-Commerce Banner Slider - Studio Glass Framework (Mobile-safe non-clipping layout) */}
         <div
           role="region"
           aria-roledescription="carousel"
@@ -344,7 +344,7 @@ export default function HeroSection({}: HeroSectionProps) {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="relative w-full min-h-[520px] lg:h-[540px] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden shadow-2xl border border-slate-700/60 ring-1 ring-slate-900/10 group bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-400/50 cursor-grab active:cursor-grabbing select-none"
+          className="relative w-full lg:h-[520px] rounded-3xl sm:rounded-[2rem] overflow-hidden shadow-2xl border border-slate-700/60 ring-1 ring-slate-900/10 group bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-400/50 cursor-grab active:cursor-grabbing select-none"
         >
           {FLAGSHIP_SLIDES.map((slide, index) => {
             const isActive = index === currentSlide;
@@ -358,8 +358,10 @@ export default function HeroSection({}: HeroSectionProps) {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} dari ${totalSlides}: ${slide.headline}`}
-                className={`absolute inset-0 flex flex-col lg:flex-row transition-all duration-500 ease-in-out ${slide.bgGradient} ${
-                  isActive ? "opacity-100 z-10 visible" : "opacity-0 z-0 pointer-events-none invisible"
+                className={`flex-col lg:flex-row transition-opacity duration-500 ease-in-out ${slide.bgGradient} ${
+                  isActive
+                    ? "relative flex lg:absolute lg:inset-0 opacity-100 z-10 visible"
+                    : "hidden lg:flex lg:absolute lg:inset-0 opacity-0 z-0 pointer-events-none invisible"
                 }`}
               >
                 {/* Ambient Radial Glow */}
@@ -368,11 +370,11 @@ export default function HeroSection({}: HeroSectionProps) {
                 />
 
                 {/* Content Left (60%) */}
-                <div className="w-full lg:w-7/12 h-full flex flex-col justify-center px-6 sm:px-12 lg:px-14 py-8 sm:py-12 z-20 space-y-4 sm:space-y-5">
+                <div className="w-full lg:w-7/12 lg:h-full flex flex-col justify-center px-6 sm:px-10 lg:px-14 pt-7 pb-4 sm:py-10 lg:py-12 z-20 space-y-3.5 sm:space-y-4">
                   {/* Badges Row */}
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-black tracking-wide border backdrop-blur-md ${slide.badge.className}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] sm:text-xs font-extrabold tracking-wide border backdrop-blur-md ${slide.badge.className}`}
                     >
                       <BadgeIcon className="w-3.5 h-3.5 shrink-0" />
                       <span>{slide.badge.text}</span>
@@ -380,7 +382,7 @@ export default function HeroSection({}: HeroSectionProps) {
 
                     {/* Dynamic Countdown Chip for Slide 1 */}
                     {slide.id === "promo-akhir-tahun-2026" && daysRemaining !== null && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-black tracking-wide border backdrop-blur-md bg-rose-500/25 text-rose-200 border-rose-400/40 shadow-xs animate-pulse">
+                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] sm:text-xs font-extrabold tracking-wide border backdrop-blur-md bg-rose-500/20 text-rose-200 border-rose-400/40 shadow-xs">
                         <Clock className="w-3.5 h-3.5 shrink-0 text-rose-300" />
                         <span>Sisa {daysRemaining} Hari Penyerapan</span>
                       </span>
@@ -389,10 +391,10 @@ export default function HeroSection({}: HeroSectionProps) {
 
                   {/* Headline */}
                   <div className="space-y-1">
-                    <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.15] tracking-tight">
+                    <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-black text-white leading-[1.15] tracking-tight">
                       {slide.headline}
                     </h2>
-                    <p className="text-lg sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-300 to-amber-300 leading-tight">
+                    <p className="text-base sm:text-xl lg:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-200 to-amber-200 leading-snug">
                       {slide.highlight}
                     </p>
                   </div>
@@ -402,8 +404,8 @@ export default function HeroSection({}: HeroSectionProps) {
                     {slide.description}
                   </p>
 
-                  {/* Benefit Pills */}
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {/* Benefit Pills (compact on mobile so CTA stays crisp) */}
+                  <div className="hidden sm:flex flex-wrap items-center gap-2 pt-0.5">
                     {slide.pills.map((pill, pIdx) => {
                       const PillIcon = pill.icon;
                       return (
@@ -419,7 +421,7 @@ export default function HeroSection({}: HeroSectionProps) {
                   </div>
 
                   {/* CTA Buttons */}
-                  <div className="flex flex-wrap items-center gap-3 pt-3">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
                     {slide.primaryCta.isExternal ? (
                       <a
                         href={slide.primaryCta.href}
@@ -467,9 +469,9 @@ export default function HeroSection({}: HeroSectionProps) {
                 </div>
 
                 {/* Image Right (40%) with Studio Glass Showcase Frame */}
-                <div className="w-full lg:w-5/12 h-64 lg:h-full relative flex items-center justify-center p-6 lg:p-10 z-10">
-                  <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[380px] lg:h-[380px] rounded-3xl bg-slate-900/60 border border-slate-700/80 p-4 sm:p-6 backdrop-blur-md shadow-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-[1.02]">
-                    <div className="relative w-full h-full rounded-2xl overflow-hidden bg-white/95 p-3 flex items-center justify-center">
+                <div className="w-full lg:w-5/12 h-56 sm:h-72 lg:h-full relative flex items-center justify-center px-6 pt-2 pb-16 lg:p-10 z-10">
+                  <div className="relative w-52 h-44 sm:w-72 sm:h-60 lg:w-[360px] lg:h-[360px] rounded-3xl bg-slate-900/60 border border-slate-700/80 p-3.5 sm:p-5 backdrop-blur-md shadow-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-[1.02]">
+                    <div className="relative w-full h-full rounded-2xl overflow-hidden bg-white p-3 flex items-center justify-center">
                       <Image
                         src={slide.image}
                         alt={slide.imageAlt}
@@ -477,16 +479,16 @@ export default function HeroSection({}: HeroSectionProps) {
                         className="object-contain p-2"
                         priority={index === 0}
                         quality={80}
-                        sizes="(max-width: 768px) 256px, 380px"
+                        sizes="(max-width: 768px) 224px, 360px"
                       />
                     </div>
                   </div>
 
                   {/* Floating Glass Pill Card */}
                   {slide.floatingCard && (
-                    <div className="absolute bottom-6 right-6 lg:bottom-10 lg:right-10 rounded-2xl bg-slate-900/90 backdrop-blur-md border border-slate-700/80 p-3 sm:p-4 shadow-xl text-left hidden sm:block">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <div className="absolute bottom-6 right-6 lg:bottom-8 lg:right-8 rounded-2xl bg-slate-900/95 backdrop-blur-md border border-slate-700/80 p-3 sm:p-3.5 shadow-xl text-left hidden sm:block">
+                      <div className="flex items-center gap-1.5 mb-0.5">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400" />
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
                           {slide.floatingCard.badge}
                         </span>
@@ -547,21 +549,21 @@ export default function HeroSection({}: HeroSectionProps) {
           </div>
         </div>
 
-        {/* Trust Features (4-Column Bento Glass Cards Below Banner) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+        {/* Trust Features (4-Column Corporate Bento Below Banner) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-7">
           {features.map((f) => (
             <div
               key={f.title}
-              className="group/feature flex items-center gap-4 p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/80 shadow-md hover:shadow-xl hover:border-emerald-500/50 hover:-translate-y-1.5 transition-all duration-300 ease-out"
+              className="group/feature flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:shadow-md hover:border-blue-300 hover:-translate-y-0.5 transition-all duration-200 ease-out"
             >
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/15 via-slate-50 to-teal-50 text-emerald-700 shrink-0 transition-transform duration-300 group-hover/feature:scale-110 group-hover/feature:bg-gradient-to-br group-hover/feature:from-emerald-600 group-hover/feature:to-teal-700 group-hover/feature:text-white shadow-sm border border-emerald-500/20">
-                <f.icon className="h-6 w-6" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-700 shrink-0 transition-colors duration-200 group-hover/feature:bg-blue-700 group-hover/feature:text-white border border-blue-200/60">
+                <f.icon className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-black text-slate-900 tracking-tight group-hover/feature:text-emerald-700 transition-colors">
+                <h3 className="text-sm font-black text-slate-900 tracking-tight group-hover/feature:text-blue-700 transition-colors">
                   {f.title}
                 </h3>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed font-medium">
+                <p className="text-xs text-slate-600 mt-0.5 leading-snug font-medium">
                   {f.desc}
                 </p>
               </div>

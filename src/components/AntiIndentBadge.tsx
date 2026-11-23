@@ -1,5 +1,6 @@
 import React from "react";
-import { Zap } from "lucide-react";
+import Link from "next/link";
+import { Zap, ArrowRight } from "lucide-react";
 
 export interface AntiIndentBadgeProps {
   variant?: "compact" | "card" | "banner";
@@ -14,25 +15,29 @@ export default function AntiIndentBadge({
 }: AntiIndentBadgeProps) {
   if (variant === "banner") {
     return (
-      <div
-        className={`inline-flex flex-col sm:flex-row items-start sm:items-center gap-2.5 rounded-2xl bg-gradient-to-r from-emerald-900/90 via-emerald-800/90 to-teal-900/90 p-3 sm:px-4 sm:py-3 text-white border border-emerald-500/30 shadow-lg shadow-emerald-950/20 backdrop-blur-md ${className}`}
+      <Link
+        href="/ready-stock"
+        className={`group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 rounded-xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 px-4 py-2.5 sm:px-5 sm:py-3 text-white border border-emerald-500/30 shadow-sm hover:border-emerald-400/60 hover:shadow-md transition-all duration-200 ${className}`}
       >
-        <div className="flex items-center gap-2 font-black tracking-tight text-xs sm:text-sm text-emerald-300">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-400/40">
-            <Zap className="h-3.5 w-3.5 fill-emerald-400 animate-pulse" />
-          </span>
-          <span>KLUB ANTI INDENT</span>
-        </div>
-        <div className="hidden sm:block h-4 w-px bg-emerald-600/50" />
-        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 text-xs sm:text-sm font-semibold text-emerald-100">
-          <span>Barang ADA, Langsung Bisa. Siap Kirim & Dokumen SPJ Lengkap.</span>
-          {showConsultText && (
-            <span className="text-emerald-300 font-bold underline decoration-emerald-400/50 underline-offset-2">
-              Ngobrol Kebutuhan Gampang →
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 font-black tracking-tight text-xs text-emerald-300 shrink-0">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              <Zap className="h-3.5 w-3.5 fill-emerald-300" />
             </span>
-          )}
+            <span>KLUB ANTI INDENT</span>
+          </div>
+          <div className="hidden sm:block h-4 w-px bg-emerald-600/50" />
+          <span className="text-xs sm:text-sm font-medium text-emerald-50">
+            Barang ADA, Langsung Bisa. Siap Kirim &amp; Dokumen SPJ Lengkap.
+          </span>
         </div>
-      </div>
+        {showConsultText && (
+          <span className="inline-flex items-center gap-1 text-xs sm:text-sm text-emerald-300 font-bold group-hover:text-white transition-colors shrink-0">
+            <span>Ngobrol Kebutuhan Gampang</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
+        )}
+      </Link>
     );
   }
 
@@ -42,7 +47,7 @@ export default function AntiIndentBadge({
         className={`flex items-center gap-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 text-[11px] font-black text-emerald-800 shadow-2xs ${className}`}
         title="Anti Indent Club — Barang ADA, Langsung Bisa"
       >
-        <Zap className="h-3 w-3 text-emerald-600 fill-emerald-600 shrink-0 animate-pulse" />
+        <Zap className="h-3 w-3 text-emerald-600 fill-emerald-600 shrink-0" />
         <span>Anti Indent Club</span>
         <span className="text-emerald-600 font-medium hidden xs:inline">• Ready</span>
       </div>

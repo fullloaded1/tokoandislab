@@ -8,7 +8,7 @@ import WaLinkCTA from "@/components/WaLinkCTA";
 import CatalogDownloadLink from "@/components/CatalogDownloadLink";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BookOpen, FileText, CheckCircle, ShieldCheck, Factory, FlaskConical, Building2 } from "lucide-react";
+import { ArrowRight, BookOpen, FileText, ShieldCheck } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { CATEGORY_LABELS, type Category, getGroupedProducts, serializeProductDecimals } from "@/lib/products";
 
@@ -145,41 +145,6 @@ export default async function HomePage() {
 
       <HeroSection />
       <BrandLogos />
-      
-
-      {/* Trust Factors Section (New B2B Section) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 text-center sm:text-left flex flex-col items-center sm:items-start gap-4">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-700">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-1">Distributor Resmi</h3>
-              <p className="text-sm text-slate-600">Surat penunjukan principal resmi dan garansi pabrik terjamin untuk semua instrumen analitik.</p>
-            </div>
-          </div>
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 text-center sm:text-left flex flex-col items-center sm:items-start gap-4">
-            <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-700">
-              <CheckCircle className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-1">Dokumen SPJ Lengkap</h3>
-              <p className="text-sm text-slate-600">Faktur pajak, berita acara serah terima, dan kelengkapan dokumen untuk kebutuhan administrasi instansi.</p>
-            </div>
-          </div>
-          <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 text-center sm:text-left flex flex-col items-center sm:items-start gap-4">
-            <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-700">
-              <FileText className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="font-bold text-slate-900 text-lg mb-1">Dukungan Instalasi</h3>
-              <p className="text-sm text-slate-600">Tim teknisi tersertifikasi siap membantu instalasi, kalibrasi, dan training operasional alat di lab Anda.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <CategoryGrid />
 
       {/* Promo Akhir Tahun × Ready Stock Section */}
@@ -315,40 +280,43 @@ export default async function HomePage() {
       )}
 
 
-      {/* Exclusive Products Grouped by Category */}
+      {/* Institutional Trust Proof elevated right after Ready Stock */}
+      <ClientLogos />
+
+      {/* Exclusive Products Grouped by Category (Compact 1-Row Executive Showcase) */}
       {productsByCategory.map((group) => (
-        <section key={group.category} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-          <div className="flex items-end justify-between mb-6 pb-4 border-b border-slate-100">
+        <section key={group.category} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 pb-4 border-b border-slate-200/80">
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <div className="relative h-6 w-20">
-                  <Image src={group.logo} alt={group.label} fill sizes="80px" className="object-contain object-left grayscale opacity-80" />
+                  <Image src={group.logo} alt={group.label} fill sizes="80px" className="object-contain object-left opacity-90" />
                 </div>
                 {group.category !== "lovibond" && group.category !== "pyrex" ? (
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                    🔥 Diskon Akhir Tahun s/d 8%
+                    Diskon Akhir Tahun s/d 8%
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                    📄 SPH Resmi 1×24 Jam
+                    SPH Resmi 1×24 Jam
                   </span>
                 )}
               </div>
-              <h2 className="text-2xl font-bold text-slate-900">
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                 Produk {group.label}
               </h2>
             </div>
             <Link
               href={`/katalog?category=${group.category}`}
-              className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-900 transition-colors self-start sm:self-end"
             >
-              Lihat Semua
+              Lihat Semua {group.label} ({group.products.length})
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {group.products.slice(0, 8).map((product) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {group.products.slice(0, 4).map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -361,19 +329,22 @@ export default async function HomePage() {
 
       {/* Article & Guides Section */}
       {latestArticles.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-200 mt-8">
-          <div className="flex items-end justify-between mb-8">
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-200 mt-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">
-                Publikasi & Panduan Edukasi
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-700 mb-1">
+                Pusat Pengetahuan B2B
+              </p>
+              <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+                Publikasi &amp; Panduan Edukasi
               </h2>
-              <p className="text-sm text-slate-600 mt-2">
-                Spesifikasi teknis, standar operasional prosedur, dan panduan kalibrasi alat laboratorium.
+              <p className="text-sm text-slate-600 mt-1.5">
+                Spesifikasi teknis, standar operasional prosedur, dan panduan pengadaan &amp; kalibrasi alat laboratorium.
               </p>
             </div>
             <Link
               href="/artikel"
-              className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors self-start sm:self-end"
             >
               Lihat Semua
               <ArrowRight className="h-4 w-4" />
@@ -384,14 +355,16 @@ export default async function HomePage() {
             {latestArticles.map((article: any) => (
               <article
                 key={article.id}
-                className="group flex flex-col bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all duration-200 overflow-hidden"
+                className="group flex flex-col bg-white rounded-2xl border border-slate-200 hover:border-blue-400 hover:shadow-md transition-all duration-200 overflow-hidden"
               >
                 <Link href={`/artikel/${article.slug}`} className="relative aspect-video w-full bg-slate-50 overflow-hidden block border-b border-slate-100">
                   {article.image ? (
-                    <img
+                    <Image
                       src={article.image}
                       alt={article.title}
-                      className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-100">
@@ -415,12 +388,12 @@ export default async function HomePage() {
                       {article.excerpt}
                     </p>
                   )}
-                  <div className="mt-auto pt-4 border-t border-slate-100/50">
+                  <div className="mt-auto pt-4 border-t border-slate-100/80">
                     <Link
                       href={`/artikel/${article.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-900 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:text-blue-900 transition-colors"
                     >
-                      Baca Dokumen
+                      Baca Panduan
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
@@ -430,8 +403,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      <ClientLogos />
 
       {/* CTA Section - Professional Corporate */}
       <section className="bg-slate-900 py-20 mt-12">
