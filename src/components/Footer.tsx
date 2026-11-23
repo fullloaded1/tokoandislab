@@ -51,6 +51,7 @@ export default function Footer() {
                 { href: "/lovibond", label: "Lovibond Water Testing" },
                 { href: "/milwaukee", label: "Milwaukee Instruments" },
                 { href: "/aczet", label: "Timbangan Analitik Aczet" },
+                { href: "/taitec", label: "Taitec Japan Shaker" },
                 { href: "/yamato", label: "Yamato Scientific" },
               ].map((link) => (
                 <li key={link.href}>
@@ -130,6 +131,37 @@ export default function Footer() {
             </div>
           </div>
 
+        </div>
+
+        {/* Jangkauan Layanan Wilayah (Internal Linking untuk 12 halaman regional) */}
+        <div className="border-t border-slate-800/60 mt-6 pt-4">
+          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+            Jangkauan Pengiriman &amp; Layanan Wilayah Indonesia
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-400">
+            {[
+              { href: "/wilayah/jakarta", label: "Jakarta" },
+              { href: "/wilayah/bekasi", label: "Bekasi" },
+              { href: "/wilayah/cikarang-bekasi", label: "Cikarang" },
+              { href: "/wilayah/karawang", label: "Karawang" },
+              { href: "/wilayah/tangerang", label: "Tangerang" },
+              { href: "/wilayah/cilegon-banten", label: "Cilegon & Banten" },
+              { href: "/wilayah/bandung", label: "Bandung" },
+              { href: "/wilayah/semarang", label: "Semarang" },
+              { href: "/wilayah/yogyakarta", label: "Yogyakarta" },
+              { href: "/wilayah/surabaya", label: "Surabaya" },
+              { href: "/wilayah/medan", label: "Medan" },
+              { href: "/wilayah/makassar", label: "Makassar" },
+            ].map((city) => (
+              <Link
+                key={city.href}
+                href={city.href}
+                className="hover:text-cyan-400 transition-colors"
+              >
+                Alat Lab {city.label}
+              </Link>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Bar Compact */}

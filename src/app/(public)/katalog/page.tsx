@@ -105,7 +105,7 @@ export default async function KatalogPage() {
               </tr>
             </thead>
             <tbody>
-              {products.slice(0, 40).map((p: any) => {
+              {products.map((p: any) => {
                 const summary = getReadyStockSummary(p);
                 const initialVariant = summary.firstAvailable ?? p.variants?.[0] ?? null;
                 const availableStock = initialVariant ? Math.max(0, initialVariant.stock - initialVariant.reservedStock) : 0;
@@ -130,7 +130,7 @@ export default async function KatalogPage() {
               })}
             </tbody>
           </table>
-          <p className="text-xs text-slate-500 mt-2">* Menampilkan sebagian produk populer. Gunakan fitur pencarian dan filter di bawah untuk melihat keseluruhan katalog produk.</p>
+          <p className="text-xs text-slate-500 mt-2">* Menampilkan indeks lengkap {products.length} produk katalog AndisLab. Gunakan pencarian &amp; filter di atas untuk menyaring spesifikasi.</p>
         </div>
 
         <h2 className="text-xl font-bold mb-4 text-slate-900">Cara Memilih Alat Laboratorium yang Tepat</h2>

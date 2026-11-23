@@ -9,15 +9,32 @@ import { getReadyStockSummary } from "@/lib/readyStock";
 import { truncateTitle, truncateDescription } from "@/lib/seo";
 import { SEO_CONSTANTS } from "@/constants/seo";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
-// Memoize the product fetch so it's only executed once per request
+export async function generateStaticParams() {
+  try {
+    const products = await prisma.product.findMany({
+      select: { slug: true },
+    });
+    return products.map((p) => ({ slug: p.slug }));
+  } catch (error) {
+    console.error("ProductDetail generateStaticParams error:", error);
+    return [];
+  }
+}
+
+// Memoize the product fetch so it's only executed once per request (resilient against transient DB timeouts)
 const getProduct = cache(async (slug: string) => {
-  const product = await prisma.product.findUnique({
-    where: { slug },
-    include: { specs: true, variants: true }
-  });
-  return serializeProductDecimals(product);
+  try {
+    const product = await prisma.product.findUnique({
+      where: { slug },
+      include: { specs: true, variants: true }
+    });
+    return serializeProductDecimals(product);
+  } catch (error) {
+    console.error(`ProductDetail getProduct(${slug}) failed:`, error);
+    return null;
+  }
 });
 
 // Override SEO title & meta description per slug produk (di luar deskripsi DB).

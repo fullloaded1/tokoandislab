@@ -12,31 +12,60 @@ import { BookOpen, Calendar, ChevronRight, ArrowLeft, ArrowRight, Eye, User, Shi
 import type { Metadata } from "next";
 import { cache } from "react";
 import { truncateDescription } from "@/lib/seo";
+import { serializeProductDecimals } from "@/lib/products";
 
-// Cache article fetching to avoid redundant database calls
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  try {
+    const articles = await (prisma as any).article.findMany({
+      where: { published: true },
+      select: { slug: true },
+    });
+    return articles.map((a: { slug: string }) => ({ slug: a.slug }));
+  } catch (error) {
+    console.error("ArticleDetail generateStaticParams error:", error);
+    return [];
+  }
+}
+
+// Cache article fetching to avoid redundant database calls + serialize Prisma.Decimal for Client Components
 const getArticle = cache(async (slug: string) => {
-  return await (prisma as any).article.findUnique({
-    where: { slug },
-    include: {
-      products: {
-        select: {
-          id: true,
-          slug: true,
-          name: true,
-          category: true,
-          categoryLabel: true,
-          brand: true,
-          model: true,
-          subcategory: true,
-          image: true,
-          description: true,
-          price: true,
-          isReadyStock: true,
-          isRequestPricing: true,
+  try {
+    const article = await (prisma as any).article.findUnique({
+      where: { slug },
+      include: {
+        products: {
+          select: {
+            id: true,
+            slug: true,
+            name: true,
+            category: true,
+            categoryLabel: true,
+            brand: true,
+            model: true,
+            subcategory: true,
+            image: true,
+            description: true,
+            price: true,
+            isReadyStock: true,
+            isRequestPricing: true,
+            variants: true,
+          },
         },
       },
-    },
-  });
+    });
+    if (!article) return null;
+    return {
+      ...article,
+      products: Array.isArray(article.products)
+        ? article.products.map(serializeProductDecimals)
+        : [],
+    };
+  } catch (error) {
+    console.error(`ArticleDetail getArticle(${slug}) failed:`, error);
+    return null;
+  }
 });
 
 // Override SEO title & meta description per slug (di luar excerpt DB).

@@ -21,6 +21,7 @@ interface Article {
 
 const CATEGORY_TABS = [
   { id: "all", label: "Semua Artikel" },
+  { id: "pengadaan-ekatalog", label: "Pengadaan & e-Katalog" },
   { id: "teknologi-lab", label: "Smart Lab & Otomasi" },
   { id: "panduan-alat", label: "Panduan Alat" },
   { id: "edukasi-lab", label: "Edukasi & Riset" },
@@ -70,11 +71,13 @@ const ArticleCard = ({ article }: { article: Article }) => {
 
         {/* Category label badge on image */}
         <span className="absolute top-4 left-4 z-10 inline-flex items-center px-3.5 py-1.5 rounded-full text-[11px] font-bold bg-slate-900/85 text-emerald-300 shadow-md backdrop-blur-md border border-emerald-500/30 tracking-wide">
+          {article.category === "pengadaan-ekatalog" && "Pengadaan & e-Katalog"}
           {article.category === "teknologi-lab" && "Smart Lab & Otomasi"}
           {article.category === "edukasi-lab" && "Edukasi & Riset"}
           {article.category === "panduan-alat" && "Panduan Alat"}
           {article.category === "tips-perawatan" && "Tips & Perawatan"}
           {article.category === "berita-toko" && "Berita & Event"}
+          {!["pengadaan-ekatalog", "teknologi-lab", "edukasi-lab", "panduan-alat", "tips-perawatan", "berita-toko"].includes(article.category) && "Panduan Lab"}
         </span>
       </Link>
 
