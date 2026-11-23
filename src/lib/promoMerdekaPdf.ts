@@ -197,7 +197,7 @@ export function buildPromoMerdekaPdfBytes(products: PromoMerdekaProductInput[]):
   doc.setFontSize(8.5);
   doc.setTextColor(70, 70, 70);
   doc.text("1. Harga promo langsung terkunci saat Purchase Order (PO) ditandatangani — bebas dari risiko kenaikan harga.", margin + 15, currentY + 36);
-  doc.text("2. Harga yang tercantum belum termasuk PPN 12% dan ongkos kirim (kecuali area tertentu yang bebas ongkir).", margin + 15, currentY + 50);
+  doc.text("2. Harga yang tercantum belum termasuk PPN 11% dan ongkos kirim (kecuali area tertentu yang bebas ongkir).", margin + 15, currentY + 50);
   doc.text(`3. Order & konsultasi resmi langsung melalui WhatsApp: ${WA_NUMBER_DISPLAY} atau website AndisLab.com`, margin + 15, currentY + 64);
 
   const ab = doc.output("arraybuffer");

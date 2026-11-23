@@ -14,17 +14,18 @@ interface WaLinkCTAProps {
 export default function WaLinkCTA({ href, className, children }: WaLinkCTAProps) {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    trackWhatsApp(href);
-    
-    // Parse the href to extract text
+
+    // Parse source & text safely from href without reloading the main tab
     let text = "";
-    if (href.includes("text=")) {
-      const match = href.match(/text=([^&]*)/);
-      if (match && match[1]) {
-        text = decodeURIComponent(match[1]);
-      }
+    let source = "wa_link_cta";
+    const queryIdx = href.indexOf("?");
+    if (queryIdx !== -1) {
+      const params = new URLSearchParams(href.slice(queryIdx + 1));
+      text = params.get("text") || "";
+      source = params.get("source") || source;
     }
-    
+
+    trackWhatsApp(href, source, { text });
     window.open(waMeUrl(text), "_blank", "noopener,noreferrer");
   };
 

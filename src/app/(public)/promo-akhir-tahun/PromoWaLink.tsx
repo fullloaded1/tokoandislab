@@ -2,6 +2,7 @@
 
 import React from "react";
 import { trackEvent } from "@/lib/analytics";
+import { sendWhatsAppLeadBeacon } from "@/lib/track";
 import { buildPromoWaUrl } from "@/lib/promo-akhir-tahun";
 
 interface PromoWaLinkProps {
@@ -42,9 +43,18 @@ export default function PromoWaLink({
       });
 
       trackEvent("generate_lead", {
+        lead_channel: "whatsapp",
         item_id: productModel || catalogId || "promo-akhir-tahun-2026",
         item_name: productName || catalogName || "Promo Akhir Tahun 2026",
-        lead_source: "product_cta",
+        lead_source: "promo_cta",
+        promo_phase: promoPhase,
+      });
+
+      sendWhatsAppLeadBeacon({
+        source: `promo_${placement}`,
+        text: message,
+        productName: productName || catalogName || "Promo Akhir Tahun 2026",
+        promoPhase,
       });
     } catch (err) {
       console.debug("Failed to track promo WA click", err);

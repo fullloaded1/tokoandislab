@@ -64,8 +64,8 @@ export async function GET(request: Request) {
     const inquiryNo = searchParams.get("inquiryNo") || undefined;
 
     const ip = request.headers.get("x-forwarded-for") ?? "unknown";
-    // Limit to 5 requests per 10 minutes per IP
-    const { limited } = rateLimit(`wa-redirect-get-${ip}`, 5, 10 * 60 * 1000);
+    // Limit to 20 requests per 10 minutes per IP (mendukung jaringan NAT kantor/kampus/RS)
+    const { limited } = rateLimit(`wa-redirect-get-${ip}`, 20, 10 * 60 * 1000);
 
     if (!limited) {
       let log = null;
@@ -100,12 +100,12 @@ export async function GET(request: Request) {
   }
 }
 
-// POST request (Modal Form submission)
+// POST request (Modal Form submission & non-blocking sendBeacon click logs)
 export async function POST(request: Request) {
   try {
     const ip = request.headers.get("x-forwarded-for") ?? "unknown";
-    // Limit to 5 requests per 10 minutes per IP
-    const { limited } = rateLimit(`wa-redirect-post-${ip}`, 5, 10 * 60 * 1000);
+    // Limit to 20 requests per 10 minutes per IP (mendukung jaringan NAT kantor/kampus/RS)
+    const { limited } = rateLimit(`wa-redirect-post-${ip}`, 20, 10 * 60 * 1000);
 
     if (limited) {
       return NextResponse.json(
@@ -114,7 +114,8 @@ export async function POST(request: Request) {
       );
     }
 
-    const body = await request.json();
+    const rawText = await request.text();
+    const body = rawText ? JSON.parse(rawText) : {};
     const {
       source,
       text,

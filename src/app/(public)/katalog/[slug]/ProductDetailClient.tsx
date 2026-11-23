@@ -14,12 +14,8 @@ import {
   List,
   FileBox,
   AlertCircle,
-  Eye,
-  X,
-  ShoppingBag,
   Tag,
 } from "lucide-react";
-import { useWhatsAppLeadStore } from "@/store/useWhatsAppLeadStore";
 import ProductCard from "@/components/ProductCard";
 import AntiIndentBadge from "@/components/AntiIndentBadge";
 import { type Product } from "@/lib/products";
@@ -77,16 +73,10 @@ export default function ProductDetailClient({
     addRecent(product);
   }, [product, addRecent]);
 
-  // FOMO States
-  const [viewerCount, setViewerCount] = useState<number>(0);
+  // Sticky bar state (fake viewerCount & fake social proof toast dihapus demi kredibilitas B2B)
   const [showStickyBar, setShowStickyBar] = useState(false);
-  
-  // Social Proof Toast State
-  const [showSocialProof, setShowSocialProof] = useState(false);
-  const [socialProofData, setSocialProofData] = useState({ buyer: "", time: "" });
 
   useEffect(() => {
-    // Scroll listener for Sticky Bar
     const handleScroll = () => {
       if (window.scrollY > 500) {
         setShowStickyBar(true);
@@ -96,29 +86,6 @@ export default function ProductDetailClient({
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setViewerCount(Math.floor(Math.random() * 8) + 3); // 3 to 10 viewers
-    
-    // Social Proof Toast Logic
-    const proofTimer = setTimeout(() => {
-      const CITIES = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Makassar", "Yogyakarta", "Denpasar", "Palembang", "Balikpapan"];
-      const BUYERS = ["Rumah Sakit", "Klinik Medis", "Universitas", "Laboratorium Klinik", "Instansi Pemerintah", "Perusahaan Farmasi", "Dinas Kesehatan"];
-      const city = CITIES[Math.floor(Math.random() * CITIES.length)];
-      const buyer = BUYERS[Math.floor(Math.random() * BUYERS.length)];
-      const times = ["15 menit yang lalu", "1 jam yang lalu", "2 jam yang lalu", "Baru saja", "30 menit yang lalu"];
-      const time = times[Math.floor(Math.random() * times.length)];
-      
-      setSocialProofData({ buyer: `${buyer} dari ${city}`, time });
-      setShowSocialProof(true);
-
-      setTimeout(() => setShowSocialProof(false), 5000);
-    }, 12000 + Math.random() * 8000); // Pops up between 12-20s
-
-    return () => {
-      clearTimeout(proofTimer);
-    };
   }, []);
 
   const displayName = product.isReadyStock && product.model ? `${product.name} - ${product.model}` : product.name;
@@ -329,11 +296,16 @@ export default function ProductDetailClient({
                       </span>
                     );
                   })()}
-                  {viewerCount > 0 && (
-                    <span className="text-xs font-semibold text-slate-500 mt-2 flex items-center gap-1.5 bg-slate-50 w-fit px-2 py-1 rounded-lg">
-                      <Eye className="w-3.5 h-3.5" /> Sedang dilihat oleh {viewerCount} orang
-                    </span>
-                  )}
+                  {/* Real B2B Cut-Off & Physical Warehouse Assurance */}
+                  <div className="mt-3 rounded-xl bg-blue-50/80 border border-blue-200/70 px-3.5 py-2.5 text-xs text-blue-900 space-y-1">
+                    <p className="font-bold flex items-center gap-1.5">
+                      <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      Unit Fisik Ready di Gudang Jabodetabek · Bisa Video Call Inspeksi
+                    </p>
+                    <p className="text-[11px] text-blue-700 font-medium">
+                      Cut-off kargo BAST 2026: <strong>15 Des</strong> (Luar Jawa) · <strong>22 Des</strong> (Pulau Jawa)
+                    </p>
+                  </div>
                 </div>
               ) : product.isReadyStock && selectedVariant && !HIDE_PRICES_TEMPORARILY && !product.isRequestPricing && money.toDecimal(selectedVariant.price).toNumber() > 0 ? (
                 <div className="flex flex-col">
@@ -393,7 +365,7 @@ export default function ProductDetailClient({
                 </div>
               )}
               {(isReadyToBuy || isPOWithPrice900 || (product.isReadyStock && selectedVariant && !HIDE_PRICES_TEMPORARILY && money.toDecimal(selectedVariant.price).toNumber() > 0)) && (
-                <p className="text-xs text-slate-400 mt-2">*Harga belum termasuk PPN 12%</p>
+                <p className="text-xs text-slate-400 mt-2">*Harga belum termasuk PPN 11%</p>
               )}
             </div>
 
@@ -509,13 +481,17 @@ export default function ProductDetailClient({
                 onClick={(e) => {
                   e.preventDefault();
                   const pesan = `Halo AndisLab, minta penawaran resmi ${product.name}${product.model ? ` ${product.model}` : ""} untuk instansi kami.`;
-                  trackWhatsApp(`/?wa=open&source=product_detail&text=${encodeURIComponent(pesan)}`);
+                  trackWhatsApp("", "product_detail", {
+                    text: pesan,
+                    productId: product.id,
+                    productName: displayName,
+                  });
                   window.open(waMeUrl(pesan), "_blank", "noopener,noreferrer");
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-6 py-4 text-base font-bold text-slate-700 transition-all duration-300 hover:border-emerald-500 hover:text-emerald-600 hover:shadow-md hover:-translate-y-0.5"
+                className="w-full flex items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white px-6 py-4 text-base font-bold text-slate-700 transition-all duration-300 hover:border-emerald-500 hover:text-emerald-600 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
               >
                 <FileText className="h-5 w-5" />
-                Minta Penawaran via WA
+                {isReadyToBuy ? "Cek Stok & Harga Promo via WA" : "Minta SPH Resmi via WA"}
               </button>
             </div>
 
@@ -634,11 +610,15 @@ export default function ProductDetailClient({
                       type="button"
                       onClick={(e) => {
                         e.preventDefault();
-                        const href = `/?wa=open&source=product_brochure&text=Halo%20Andis%20Lab,%20boleh%20minta%20brosur%20PDF%20atau%20datasheet%20teknis%20untuk%20produk:%20${encodeURIComponent(product.name)}?`;
-                        trackWhatsApp(href);
-                        window.open(waMeUrl(`Halo Andis Lab, boleh minta brosur PDF atau datasheet teknis untuk produk: ${product.name}?`), "_blank", "noopener,noreferrer");
+                        const pesan = `Halo AndisLab, boleh minta brosur PDF atau datasheet teknis untuk produk: ${product.name}?`;
+                        trackWhatsApp("", "product_brochure", {
+                          text: pesan,
+                          productId: product.id,
+                          productName: displayName,
+                        });
+                        window.open(waMeUrl(pesan), "_blank", "noopener,noreferrer");
                       }}
-                      className="inline-flex items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white px-8 py-4 text-sm font-bold text-slate-700 transition-all hover:border-blue-500 hover:text-blue-600 hover:shadow-md"
+                      className="inline-flex items-center gap-2 rounded-2xl border-2 border-slate-300 bg-white px-8 py-4 text-sm font-bold text-slate-700 transition-all hover:border-blue-500 hover:text-blue-600 hover:shadow-md cursor-pointer"
                     >
                       <Download className="h-5 w-5" />
                       Minta Brosur via WA
@@ -838,22 +818,6 @@ export default function ProductDetailClient({
         );
       })()}
 
-      {/* Social Proof Toast */}
-      <div className={`fixed bottom-24 sm:bottom-6 left-4 sm:left-6 z-[60] transition-all duration-500 transform ${showSocialProof ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'}`}>
-        <div className="bg-white rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-slate-100 p-3 sm:p-4 pr-10 flex items-center gap-3 sm:gap-4 max-w-[320px] sm:max-w-sm cursor-pointer hover:bg-slate-50 transition-colors" onClick={() => setShowSocialProof(false)}>
-           <button className="absolute top-2 right-2 text-slate-400 hover:text-slate-600"><X className="w-4 h-4" /></button>
-           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-50 rounded-full flex items-center justify-center shrink-0">
-             <ShoppingBag className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600" />
-           </div>
-           <div>
-             <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-               <span className="font-bold text-slate-900">{socialProofData.buyer}</span> baru saja meminta penawaran untuk produk ini.
-             </p>
-             <p className="text-[10px] sm:text-xs font-bold text-emerald-600 mt-1">{socialProofData.time}</p>
-           </div>
-        </div>
-      </div>
-
       {/* Sticky Mobile Discussion & Action Bar */}
       <div className="fixed bottom-0 inset-x-0 z-50 sm:hidden bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 py-3 shadow-[0_-8px_20px_rgb(0,0,0,0.06)] flex items-center justify-between gap-3">
         <div className="flex flex-col min-w-0">
@@ -870,13 +834,17 @@ export default function ProductDetailClient({
             onClick={(e) => {
               e.preventDefault();
               const pesan = `Halo AndisLab, diskusi kebutuhan lab & minta penawaran ${product.name}${product.model ? ` ${product.model}` : ""}.`;
-              trackWhatsApp(`/?wa=open&source=mobile_sticky&text=${encodeURIComponent(pesan)}`);
+              trackWhatsApp("", "mobile_sticky", {
+                text: pesan,
+                productId: product.id,
+                productName: displayName,
+              });
               window.open(waMeUrl(pesan), "_blank", "noopener,noreferrer");
             }}
             className="flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-700 font-bold text-xs shadow-xs active:scale-95"
           >
             <FileText className="w-3.5 h-3.5 mr-1.5" />
-            Hubungi Sales
+            Minta SPH
           </button>
           <button
             onClick={handleAdd}

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import AntiIndentBadge from "@/components/AntiIndentBadge";
 import { WA_NUMBER } from "@/data/promo-akhir-tahun";
+import { trackWhatsApp } from "@/lib/track";
 
 interface FlagshipSlide {
   id: string;
@@ -424,6 +425,7 @@ export default function HeroSection({}: HeroSectionProps) {
                         href={slide.primaryCta.href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => trackWhatsApp(slide.primaryCta.href, `hero_${slide.id}_primary`)}
                         className={`inline-flex items-center justify-center gap-2 font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${slide.primaryCta.className}`}
                       >
                         <span>{slide.primaryCta.text}</span>
@@ -445,6 +447,7 @@ export default function HeroSection({}: HeroSectionProps) {
                           href={slide.secondaryCta.href}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackWhatsApp(slide.secondaryCta!.href, `hero_${slide.id}_secondary`)}
                           className={`inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${slide.secondaryCta.className}`}
                         >
                           {SecondaryIcon && <SecondaryIcon className="w-4 h-4" />}

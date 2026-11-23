@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { MessageCircle, X, Send, User, Bot, Loader2, MinusCircle, Wrench, Sparkles, ChevronRight } from "lucide-react";
@@ -18,6 +19,9 @@ export default function Chatbot() {
   const isLoading = status === "streaming" || status === "submitted";
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const openWaModal = useWhatsAppLeadStore((s) => s.openModal);
+  const pathname = usePathname();
+  const hasOwnMobileStickyBar =
+    pathname?.startsWith("/katalog/") || pathname === "/promo-akhir-tahun";
 
   // Auto scroll to bottom when new messages arrive
   useEffect(() => {
@@ -26,10 +30,12 @@ export default function Chatbot() {
 
   return (
     <>
-      {/* Floating Button - UI/UX Pro Max 56px touch safe */}
+      {/* Floating Button - UI/UX Pro Max 56px touch safe (disembunyikan di mobile saat Sticky Bar produk/promo aktif agar tidak bertumpuk) */}
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-[92px] right-4 sm:right-6 z-[55] flex min-h-[56px] items-center gap-2.5 px-6 rounded-full bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-700 text-white shadow-xl shadow-emerald-600/30 transition-all duration-300 hover:scale-105 active:scale-95 group origin-bottom-right border border-emerald-400/30 ${
+        className={`fixed bottom-[92px] right-4 sm:right-6 z-[55] min-h-[56px] items-center gap-2.5 px-6 rounded-full bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-700 text-white shadow-xl shadow-emerald-600/30 transition-all duration-300 hover:scale-105 active:scale-95 group origin-bottom-right border border-emerald-400/30 ${
+          hasOwnMobileStickyBar ? "hidden sm:flex" : "flex"
+        } ${
           isOpen ? "scale-0 opacity-0 pointer-events-none" : "scale-100 opacity-100"
         }`}
         aria-label="Tanya AndisBot"

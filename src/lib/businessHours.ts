@@ -2,9 +2,9 @@
  * Logika Jam Operasional & Pelacakan Target Leads Mingguan AndisLab
  *
  * Kebijakan Operasional:
- * - Hari aktif: Selasa s/d Jumat
- * - Jam aktif: 09:00 - 15:00 WIB (Asia/Jakarta, UTC+7)
- * - Di luar jam ini: status offline / antrian prioritas
+ * - Hari aktif: Senin s/d Minggu (7 hari / minggu)
+ * - Jam aktif: 08:00 - 17:00 WIB (Asia/Jakarta, UTC+7)
+ * - Di luar jam ini: antrian prioritas 24 jam (diproses pukul 08:00 WIB)
  * - Target: 20 leads / minggu (Senin - Minggu WIB)
  */
 
@@ -73,51 +73,26 @@ export function getWIBComponents(date: Date = new Date()): WIBDateComponents {
 }
 
 /**
- * Mengecek apakah suatu waktu berada dalam jam kerja AndisLab (Selasa-Jumat 09:00 - 15:00 WIB)
+ * Mengecek apakah suatu waktu berada dalam jam kerja AndisLab (Senin-Minggu 08:00 - 17:00 WIB)
  */
 export function isWithinBusinessHours(date: Date = new Date()): boolean {
-  const { dayOfWeek, hour } = getWIBComponents(date);
+  const { hour } = getWIBComponents(date);
 
-  // Hari kerja: Selasa (2), Rabu (3), Kamis (4), Jumat (5)
-  const isWorkDay = dayOfWeek >= 2 && dayOfWeek <= 5;
-  if (!isWorkDay) return false;
-
-  // Jam operasional: 09.00 s/d 15.00 WIB
-  return hour >= 9 && hour < 15;
+  // Jam operasional aktif penuh 7 hari: Senin - Minggu pukul 08.00 s/d 17.00 WIB
+  return hour >= 8 && hour < 17;
 }
 
 /**
- * Mendapatkan keterangan waktu buka berikutnya saat sedang di luar jam kerja
+ * Mendapatkan keterangan waktu buka berikutnya saat sedang di luar jam operasional
  */
 export function getNextOpeningText(date: Date = new Date()): string {
-  const { dayOfWeek, hour } = getWIBComponents(date);
+  const { hour } = getWIBComponents(date);
 
-  // 1. Hari kerja sebelum jam 9
-  if (dayOfWeek >= 2 && dayOfWeek <= 5 && hour < 9) {
-    return "Hari ini pukul 09.00 WIB";
+  if (hour < 8) {
+    return "Hari ini pukul 08.00 WIB";
   }
 
-  // 2. Selasa - Kamis setelah jam 15
-  if (dayOfWeek >= 2 && dayOfWeek <= 4 && hour >= 15) {
-    return "Besok pukul 09.00 WIB";
-  }
-
-  // 3. Jumat setelah jam 15
-  if (dayOfWeek === 5 && hour >= 15) {
-    return "Selasa pukul 09.00 WIB";
-  }
-
-  // 4. Sabtu & Minggu
-  if (dayOfWeek === 0 || dayOfWeek === 6) {
-    return "Selasa pukul 09.00 WIB";
-  }
-
-  // 5. Senin
-  if (dayOfWeek === 1) {
-    return "Besok (Selasa) pukul 09.00 WIB";
-  }
-
-  return "Selasa pukul 09.00 WIB";
+  return "Besok pukul 08.00 WIB";
 }
 
 /**
@@ -131,14 +106,14 @@ export function getBusinessHoursStatus(date: Date = new Date()): BusinessHoursSt
     return {
       isOpen: true,
       label: "Konsultan Online",
-      sublabel: "Aktif melayani penawaran & konsultasi (09.00 - 15.00 WIB)",
-      nextOpeningText: "Tutup hari ini pukul 15.00 WIB",
+      sublabel: "Aktif melayani penawaran & konsultasi (Senin–Minggu 08.00 – 17.00 WIB)",
+      nextOpeningText: "Layanan aktif hari ini hingga pukul 17.00 WIB",
     };
   }
 
   return {
     isOpen: false,
-    label: "Di Luar Jam Kerja",
+    label: "Antrian Prioritas 24 Jam",
     sublabel: `Pesan ditampung & diproses prioritas: ${nextOpening}`,
     nextOpeningText: nextOpening,
   };

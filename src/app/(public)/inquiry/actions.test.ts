@@ -24,8 +24,7 @@ describe('submitInquiry', () => {
     vi.clearAllMocks();
   });
 
-  it('should successfully submit an inquiry with sourceArticleId', async () => {
-    // Arrange
+  it('should successfully submit an inquiry with catalog items and sourceArticleId', async () => {
     const formData = new FormData();
     formData.append('institutionName', 'Test Inst');
     formData.append('type', 'HOSPITAL');
@@ -43,10 +42,8 @@ describe('submitInquiry', () => {
     (prisma.inquiry.count as any).mockResolvedValue(0);
     (prisma.inquiry.create as any).mockResolvedValue({ inquiryNo: 'INQ-2026-0001' });
 
-    // Act
     const result = await submitInquiry(formData);
 
-    // Assert
     expect(result.success).toBe(true);
     expect(result.inquiryNo).toBe('INQ-2026-0001');
     expect(prisma.inquiry.create).toHaveBeenCalledWith(
@@ -57,5 +54,35 @@ describe('submitInquiry', () => {
         }),
       })
     );
+  });
+
+  it('should normalize legacy Indonesian institution types and allow Custom BoQ submission without cart items or address', async () => {
+    const formData = new FormData();
+    formData.append('institutionName', 'RSUD Harapan');
+    formData.append('type', 'RUMAH_SAKIT');
+    formData.append('contactName', 'Dr. Sari');
+    formData.append('phone', '081299998888');
+    formData.append('email', 'sari@rsud.go.id');
+    formData.append('customRequest', 'Butuh 1 unit Autoclave 60L ready stock + BAST Desember');
+    formData.append('items', JSON.stringify([]));
+
+    (prisma.institution.findUnique as any).mockResolvedValue(null);
+    (prisma.institution.create as any).mockResolvedValue({ id: 'inst-2' });
+    (prisma.contact.findFirst as any).mockResolvedValue(null);
+    (prisma.contact.create as any).mockResolvedValue({ id: 'contact-2' });
+    (prisma.inquiry.count as any).mockResolvedValue(4);
+    (prisma.inquiry.create as any).mockResolvedValue({ inquiryNo: 'INQ-2026-0005' });
+
+    const result = await submitInquiry(formData);
+
+    expect(result.success).toBe(true);
+    expect(result.inquiryNo).toBe('INQ-2026-0005');
+    expect(prisma.institution.create).toHaveBeenCalledWith({
+      data: {
+        name: 'RSUD Harapan',
+        type: 'HOSPITAL',
+        address: '-',
+      },
+    });
   });
 });

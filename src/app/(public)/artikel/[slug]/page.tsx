@@ -41,6 +41,11 @@ const getArticle = cache(async (slug: string) => {
 
 // Override SEO title & meta description per slug (di luar excerpt DB).
 const ARTICLE_SEO: Record<string, { title: string; description: string }> = {
+  "checklist-administrasi-serapan-anggaran-lab-desember-2026": {
+    title: "Checklist Administrasi & Serapan Anggaran Lab Desember 2026",
+    description:
+      "Jadwal cut-off kargo Desember 2026 (15 Des Luar Jawa, 22 Des Jawa), checklist 6 berkas SPJ bebas temuan BPK, dan strategi pilih alat lab ready stock PPN 11%.",
+  },
   "panduan-memilih-autoclave-oven-laboratorium-ready-stock": {
     title: "Panduan Memilih Autoclave & Oven Laboratorium Ready Stock 2026",
     description:

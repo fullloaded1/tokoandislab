@@ -55,7 +55,7 @@ describe("RFQCartDrawer component tests (TDD & Accessibility)", () => {
 
   it("displays B2B PPN disclaimer when items are present", () => {
     render(<RFQCartDrawer open={true} onClose={vi.fn()} />);
-    expect(screen.getAllByText(/Harga belum termasuk PPN 12% dan ongkos kirim/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Harga belum termasuk PPN 11% dan ongkos kirim/i).length).toBeGreaterThan(0);
   });
 
   it("renders textarea for notes and direct WhatsApp button when cartType is RFQ", () => {

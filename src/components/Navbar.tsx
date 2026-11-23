@@ -223,6 +223,39 @@ export default function Navbar() {
                       >
                         Pemerintah / e-Katalog
                       </Link>
+                      <Link
+                        href="/solusi/paket-pengadaan"
+                        onClick={() => setSolusiDropdownOpen(false)}
+                        className={`block rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
+                          pathname === "/solusi/paket-pengadaan"
+                            ? "bg-blue-50 text-blue-700"
+                            : "text-slate-700 hover:bg-slate-50 hover:text-blue-600"
+                        }`}
+                      >
+                        Paket Pengadaan Turnkey
+                      </Link>
+                      <Link
+                        href="/kalkulator-lab"
+                        onClick={() => setSolusiDropdownOpen(false)}
+                        className={`block rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
+                          pathname === "/kalkulator-lab"
+                            ? "bg-blue-50 text-blue-700"
+                            : "text-slate-700 hover:bg-slate-50 hover:text-blue-600"
+                        }`}
+                      >
+                        Kalkulator Lab Online
+                      </Link>
+                      <Link
+                        href="/infitek"
+                        onClick={() => setSolusiDropdownOpen(false)}
+                        className={`block rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
+                          pathname === "/infitek"
+                            ? "bg-blue-50 text-blue-700"
+                            : "text-slate-700 hover:bg-slate-50 hover:text-blue-600"
+                        }`}
+                      >
+                        Brand Resmi: Infitek
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -320,10 +353,11 @@ export default function Navbar() {
                 type="button"
                 onClick={(e) => {
                   e.preventDefault();
-                  trackWhatsApp("/?wa=open&source=navbar_desktop&text=Halo%20AndisLab,%20saya%20ingin%20konsultasi%20produk.");
-                  window.open(waMeUrl("Halo AndisLab, saya ingin konsultasi produk."), "_blank", "noopener,noreferrer");
+                  const pesan = "Halo AndisLab, saya ingin konsultasi produk & minta SPH resmi.";
+                  trackWhatsApp("", "navbar_desktop", { text: pesan });
+                  window.open(waMeUrl(pesan), "_blank", "noopener,noreferrer");
                 }}
-                className="group inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-600 px-3 xl:px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-500/25 transition-all duration-200 ease-[var(--ease-out)] hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] active:scale-[0.98] shrink-0"
+                className="group inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-600 px-3 xl:px-4 py-2 text-xs font-bold text-white shadow-md shadow-blue-500/25 transition-all duration-200 ease-[var(--ease-out)] hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] active:scale-[0.98] shrink-0 cursor-pointer"
               >
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -453,6 +487,17 @@ export default function Navbar() {
             >
               Daihan Labtech
             </Link>
+            <Link
+              href="/infitek"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center min-h-[44px] rounded-2xl px-4 text-sm font-black transition-all active:scale-[0.98] ${
+                pathname === "/infitek"
+                  ? "text-blue-600 bg-blue-50 border border-blue-200/80 shadow-2xs"
+                  : "text-slate-700 hover:bg-slate-50 hover:text-blue-600"
+              }`}
+            >
+              Infitek Instruments
+            </Link>
             <div className="border-t border-slate-100 my-2 pt-2 space-y-1.5">
               <span className="px-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Solusi Industri</span>
               <Link
@@ -511,10 +556,11 @@ export default function Navbar() {
               type="button"
               onClick={(e) => {
                 e.preventDefault();
-                trackWhatsApp("/?wa=open&source=navbar_mobile&text=Halo%20AndisLab,%20saya%20ingin%20konsultasi%20produk.");
-                window.open(waMeUrl("Halo AndisLab, saya ingin konsultasi produk."), "_blank", "noopener,noreferrer");
+                const pesan = "Halo AndisLab, saya ingin konsultasi produk & minta SPH resmi.";
+                trackWhatsApp("", "navbar_mobile", { text: pesan });
+                window.open(waMeUrl(pesan), "_blank", "noopener,noreferrer");
               }}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-700 px-4 py-3 text-sm font-black text-white shadow-lg shadow-emerald-600/30 active:scale-[0.98] transition-all mt-3 border border-white/20"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-600 to-teal-700 px-4 py-3 text-sm font-black text-white shadow-lg shadow-emerald-600/30 active:scale-[0.98] transition-all mt-3 border border-white/20 cursor-pointer"
             >
               <Phone className="h-4 w-4" />
               <span>Hubungi Sales Sekarang</span>

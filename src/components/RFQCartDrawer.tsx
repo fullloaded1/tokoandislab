@@ -7,6 +7,7 @@ import { X, Trash2, Plus, Minus, ShoppingCart, FileText, MessageSquare } from "l
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { waMeUrl } from "@/lib/contact";
+import { trackWhatsApp } from "@/lib/track";
 
 interface RFQCartDrawerProps {
   open: boolean;
@@ -51,6 +52,7 @@ export default function RFQCartDrawer({ open, onClose }: RFQCartDrawerProps) {
     const itemLines = items.map((i, idx) => `${idx + 1}. ${i.name} (${i.qty} unit)`).join("\n");
     const noteSection = notes?.trim() ? `\n*Catatan Kebutuhan Khusus:*\n${notes.trim()}\n` : "";
     const message = `*PERMINTAAN PENAWARAN HARGA (RFQ) - ANDISLAB*\n--------------------------------------------\n*Daftar Produk (${totalItems()} unit):*\n${itemLines}\n--------------------------------------------${noteSection}\nMohon dikirimkan surat penawaran resmi beserta kelengkapan dokumen SPJ & e-Katalog. Terima kasih!`;
+    trackWhatsApp("", "rfq_cart_drawer", { text: message });
     window.open(waMeUrl(message), "_blank", "noopener,noreferrer");
   };
 
@@ -206,7 +208,7 @@ export default function RFQCartDrawer({ open, onClose }: RFQCartDrawerProps) {
             <div className="mb-4 rounded-2xl bg-white p-3 text-xs font-semibold text-slate-600 border border-slate-200 shadow-2xs leading-relaxed flex items-start gap-2.5">
               <span className="text-emerald-600 font-bold text-sm shrink-0">🛡️</span>
               {cartType === 'DIRECT' ? (
-                <span>*Harga belum termasuk PPN 12% dan ongkos kirim. Dilengkapi dokumen resmi SPJ & e-Katalog.</span>
+                <span>*Harga belum termasuk PPN 11% dan ongkos kirim. Dilengkapi dokumen resmi SPJ & e-Katalog.</span>
               ) : (
                 <span>*Pengajuan RFQ resmi instansi B2B/Pemerintah. Balasan resmi surat penawaran maksimal 1x24 jam.</span>
               )}

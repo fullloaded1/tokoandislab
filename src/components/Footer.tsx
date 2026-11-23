@@ -47,6 +47,7 @@ export default function Footer() {
                 { href: "/katalog", label: "Katalog Produk" },
                 { href: "/ready-stock", label: "Ready Stock Siap Kirim" },
                 { href: "/daihan-labtech", label: "Daihan Labtech Indonesia" },
+                { href: "/infitek", label: "Infitek Instruments" },
                 { href: "/lovibond", label: "Lovibond Water Testing" },
                 { href: "/milwaukee", label: "Milwaukee Instruments" },
                 { href: "/aczet", label: "Timbangan Analitik Aczet" },
@@ -124,7 +125,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2 pt-1 text-[11px] text-slate-300 font-medium border-t border-slate-800/80">
                 <span className="text-cyan-400 font-bold">⏰</span>
-                <span>Layanan Aktif: Selasa – Jumat 09.00 – 15.00 WIB</span>
+                <span>Layanan Aktif: Senin – Minggu 08.00 – 17.00 WIB</span>
               </div>
             </div>
           </div>

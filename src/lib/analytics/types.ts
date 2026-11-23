@@ -1,11 +1,14 @@
-export type AnalyticsEvent = 
-  | 'generate_lead' 
-  | 'view_item' 
-  | 'view_item_list' 
-  | 'search' 
-  | 'contact_us' 
+export type AnalyticsEvent =
+  | 'generate_lead'
+  | 'view_item'
+  | 'view_item_list'
+  | 'search'
+  | 'contact_us'
   | 'article_view'
-  | 'promo_whatsapp_click';
+  | 'promo_whatsapp_click'
+  | 'catalog_pdf_downloaded'
+  | 'rfq_form_started'
+  | 'whatsapp_modal_outcome';
 
 export interface AnalyticsPayload {
   generate_lead: {
@@ -13,7 +16,20 @@ export interface AnalyticsPayload {
     value?: number;
     item_id?: string;
     item_name?: string;
-    lead_source: 'whatsapp_button' | 'contact_form' | 'product_cta' | 'article_cta';
+    lead_channel?: 'whatsapp' | 'rfq_form' | 'pdf_magnet';
+    lead_source:
+      | 'whatsapp_button'
+      | 'contact_form'
+      | 'product_cta'
+      | 'article_cta'
+      | 'rfq_form'
+      | 'promo_cta'
+      | 'navbar_desktop'
+      | 'navbar_mobile'
+      | 'rfq_cart_drawer'
+      | 'hero_cta'
+      | string;
+    promo_phase?: string;
   };
   view_item: {
     currency?: string;
@@ -51,5 +67,18 @@ export interface AnalyticsPayload {
     promo_phase: string;
     placement: string;
     wa_url: string;
+  };
+  catalog_pdf_downloaded: {
+    pdf_type: string;
+    placement: string;
+  };
+  rfq_form_started: {
+    has_cart_items: boolean;
+    source_article?: string;
+  };
+  whatsapp_modal_outcome: {
+    action: 'submitted' | 'skipped' | 'closed';
+    wa_source: string;
+    is_business_hours?: boolean;
   };
 }
