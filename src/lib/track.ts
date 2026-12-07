@@ -1,4 +1,5 @@
 import { trackEvent } from './analytics';
+import { getUtmAttribution, UtmAttribution } from './utm';
 
 export interface WhatsAppLeadBeaconPayload {
   source: string;
@@ -10,6 +11,24 @@ export interface WhatsAppLeadBeaconPayload {
   leadInstitution?: string;
   leadPhone?: string;
   promoPhase?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmTerm?: string;
+  utmContent?: string;
+  landingPage?: string;
+}
+
+function resolveUtmFields(extra?: Partial<WhatsAppLeadBeaconPayload>): Partial<UtmAttribution> {
+  const stored = getUtmAttribution();
+  return {
+    utmSource: extra?.utmSource ?? stored?.utmSource,
+    utmMedium: extra?.utmMedium ?? stored?.utmMedium,
+    utmCampaign: extra?.utmCampaign ?? stored?.utmCampaign,
+    utmTerm: extra?.utmTerm ?? stored?.utmTerm,
+    utmContent: extra?.utmContent ?? stored?.utmContent,
+    landingPage: extra?.landingPage ?? stored?.landingPage,
+  };
 }
 
 /**
@@ -23,6 +42,7 @@ export interface WhatsAppLeadBeaconPayload {
 export function sendWhatsAppLeadBeacon(payload: WhatsAppLeadBeaconPayload): void {
   if (typeof window === 'undefined') return;
 
+  const utm = resolveUtmFields(payload);
   const body = JSON.stringify({
     source: payload.source || 'whatsapp_button',
     text: payload.text || '',
@@ -32,6 +52,12 @@ export function sendWhatsAppLeadBeacon(payload: WhatsAppLeadBeaconPayload): void
     leadName: payload.leadName,
     leadInstitution: payload.leadInstitution,
     leadPhone: payload.leadPhone,
+    utmSource: utm.utmSource,
+    utmMedium: utm.utmMedium,
+    utmCampaign: utm.utmCampaign,
+    utmTerm: utm.utmTerm,
+    utmContent: utm.utmContent,
+    landingPage: utm.landingPage,
   });
 
   try {
@@ -85,12 +111,19 @@ export function trackWhatsApp(
     }
   }
 
+  const utm = resolveUtmFields(extra);
+
   trackEvent('generate_lead', {
     lead_channel: 'whatsapp',
     lead_source: parsedSource,
     item_id: extra?.productId,
     item_name: extra?.productName,
     promo_phase: extra?.promoPhase,
+    ...(utm.utmSource ? { utm_source: utm.utmSource } : {}),
+    ...(utm.utmMedium ? { utm_medium: utm.utmMedium } : {}),
+    ...(utm.utmCampaign ? { utm_campaign: utm.utmCampaign } : {}),
+    ...(utm.utmTerm ? { utm_term: utm.utmTerm } : {}),
+    ...(utm.utmContent ? { utm_content: utm.utmContent } : {}),
   });
 
   sendWhatsAppLeadBeacon({
@@ -102,6 +135,7 @@ export function trackWhatsApp(
     leadName: extra?.leadName,
     leadInstitution: extra?.leadInstitution,
     leadPhone: extra?.leadPhone,
+    ...utm,
   });
 }
 

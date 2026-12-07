@@ -30,6 +30,11 @@ export interface AnalyticsPayload {
       | 'hero_cta'
       | string;
     promo_phase?: string;
+    utm_source?: string;
+    utm_medium?: string;
+    utm_campaign?: string;
+    utm_term?: string;
+    utm_content?: string;
   };
   view_item: {
     currency?: string;

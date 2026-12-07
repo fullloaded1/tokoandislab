@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
 import WhatsAppLeadModalWrapper from "@/components/WhatsAppLeadModalWrapper";
 import LeadMagnetModalWrapper from "@/components/LeadMagnetModalWrapper";
+import UtmTracker from "@/components/UtmTracker";
 import { WA_NUMBER } from "@/lib/contact";
 import { COMPANY_FACTS } from "@/lib/companyFacts";
 import { getOrganizationSchema, getWebSiteSchema } from "@/services/seo";
@@ -119,6 +120,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, webSiteSchema]) }}
         />
         <ToastProvider>
+          <UtmTracker />
           {children}
           <WhatsAppLeadModalWrapper />
           <LeadMagnetModalWrapper />

@@ -7,6 +7,8 @@ describe("Lead Tracking Utility (track.ts)", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    window.localStorage.clear();
+    window.history.replaceState({}, '', '/');
     (window as any).gtag = gtagMock;
     Object.defineProperty(navigator, "sendBeacon", {
       value: sendBeaconMock,
@@ -46,5 +48,35 @@ describe("Lead Tracking Utility (track.ts)", () => {
       pdf_type: "promo_master_2026",
       placement: "homepage_ready_stock_banner",
     });
+  });
+
+  it("attaches stored UTM attribution to generate_lead GA4 event and WA beacon", async () => {
+    const { captureUtmFromUrl } = await import("./utm");
+    window.history.replaceState(
+      {},
+      "",
+      "/ready-stock?utm_source=google&utm_medium=cpc&utm_campaign=ready_stock_q4"
+    );
+    captureUtmFromUrl(Date.now());
+
+    trackWhatsApp("?source=ready_stock_cta&text=Halo", undefined, {
+      productName: "Daihan LDO-060E",
+    });
+
+    expect(gtagMock).toHaveBeenCalledWith(
+      "event",
+      "generate_lead",
+      expect.objectContaining({
+        lead_channel: "whatsapp",
+        lead_source: "ready_stock_cta",
+        utm_source: "google",
+        utm_medium: "cpc",
+        utm_campaign: "ready_stock_q4",
+      })
+    );
+    expect(sendBeaconMock).toHaveBeenCalledWith(
+      "/api/wa-redirect",
+      expect.any(Blob)
+    );
   });
 });

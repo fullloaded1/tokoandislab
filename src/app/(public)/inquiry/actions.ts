@@ -39,6 +39,7 @@ const inquirySchema = z
     notes: z.string().optional(),
     customRequest: z.string().optional(),
     sourceArticleId: z.string().optional(),
+    utmSummary: z.string().optional(),
     items: z.array(inquiryItemSchema),
   })
   .refine(
@@ -136,6 +137,7 @@ export async function submitInquiry(formData: FormData) {
       notes,
       customRequest,
       sourceArticleId: rawSourceArticle,
+      utmSummary,
       items,
     } = validData;
 
@@ -197,6 +199,9 @@ export async function submitInquiry(formData: FormData) {
     }
     if (notes?.trim()) {
       noteParts.push(`Catatan: ${notes.trim()}`);
+    }
+    if (utmSummary?.trim()) {
+      noteParts.push(utmSummary.trim());
     }
     const combinedNotes = noteParts.join("\n");
 

@@ -4,6 +4,7 @@ import { rateLimit } from "@/lib/rateLimit";
 import { WA_NUMBER as waNumber } from "@/lib/contact";
 
 import { isWithinBusinessHours, getNextOpeningText } from "@/lib/businessHours";
+import { formatUtmTag } from "@/lib/utm";
 
 // Helper function to send Telegram message
 async function sendTelegramMessage(log: {
@@ -14,6 +15,7 @@ async function sendTelegramMessage(log: {
   productName?: string | null;
   inquiryNo?: string | null;
   messageText?: string | null;
+  utmTag?: string;
 }) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -32,6 +34,7 @@ async function sendTelegramMessage(log: {
       `🏢 *Instansi:* ${log.leadInstitution || "-"}\n` +
       `📞 *No. WA:* ${log.leadPhone || "-"}\n` +
       `🌐 *Sumber:* ${log.source}\n` +
+      (log.utmTag ? `📊 *Atribusi:* ${log.utmTag}\n` : "") +
       `📦 *Produk:* ${log.productName || "-"}\n` +
       `🧾 *Inquiry Ref:* ${log.inquiryNo || "-"}\n` +
       `💬 *Pesan:* ${log.messageText || "-"}\n` +
@@ -62,6 +65,14 @@ export async function GET(request: Request) {
     const productId = searchParams.get("productId") || undefined;
     const productName = searchParams.get("productName") || undefined;
     const inquiryNo = searchParams.get("inquiryNo") || undefined;
+    const utmTag = formatUtmTag({
+      utmSource: searchParams.get("utm_source") || undefined,
+      utmMedium: searchParams.get("utm_medium") || undefined,
+      utmCampaign: searchParams.get("utm_campaign") || undefined,
+      utmTerm: searchParams.get("utm_term") || undefined,
+      utmContent: searchParams.get("utm_content") || undefined,
+    });
+    const combinedMessage = [text, utmTag].filter(Boolean).join(" ") || null;
 
     const ip = request.headers.get("x-forwarded-for") ?? "unknown";
     // Limit to 20 requests per 10 minutes per IP (mendukung jaringan NAT kantor/kampus/RS)
@@ -76,7 +87,7 @@ export async function GET(request: Request) {
             productName,
             productId,
             inquiryNo,
-            messageText: text || null,
+            messageText: combinedMessage,
             status: "NEW",
           },
         });
@@ -86,7 +97,7 @@ export async function GET(request: Request) {
 
       // Fire background Telegram notification if log created
       if (log) {
-        sendTelegramMessage(log).catch(console.error);
+        sendTelegramMessage({ ...log, utmTag }).catch(console.error);
       }
     } else {
       console.warn(`Rate limited GET wa-redirect for IP: ${ip}`);
@@ -125,7 +136,23 @@ export async function POST(request: Request) {
       leadName,
       leadInstitution,
       leadPhone,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
+      landingPage,
     } = body;
+
+    const utmTag = formatUtmTag({
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmTerm,
+      utmContent,
+      landingPage,
+    });
+    const combinedMessage = [text, utmTag].filter(Boolean).join(" ") || null;
 
     let log = null;
     try {
@@ -135,7 +162,7 @@ export async function POST(request: Request) {
           productName: productName || null,
           productId: productId || null,
           inquiryNo: inquiryNo || null,
-          messageText: text || null,
+          messageText: combinedMessage,
           leadName: leadName || null,
           leadInstitution: leadInstitution || null,
           leadPhone: leadPhone || null,
@@ -148,7 +175,7 @@ export async function POST(request: Request) {
 
     // Fire Telegram message
     if (log) {
-      sendTelegramMessage(log).catch(console.error);
+      sendTelegramMessage({ ...log, utmTag }).catch(console.error);
     }
 
     // Build the specific message text including the lead credentials
