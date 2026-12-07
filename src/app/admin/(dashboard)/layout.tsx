@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogOut, Package, FileText, Users, HardDrive, Bot, BookOpen, MessageCircle, Newspaper, ShoppingBag, RefreshCw } from "lucide-react";
+import { LogOut, Package, FileText, Users, HardDrive, Bot, BookOpen, MessageCircle, Newspaper, ShoppingBag, RefreshCw, TrendingUp } from "lucide-react";
 import { logoutAction } from "./actions";
 import { verifySession } from "@/lib/session";
 import { redirect } from "next/navigation";
@@ -45,6 +45,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/whatsapp-leads" className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition-colors">
             <MessageCircle className="h-5 w-5" />
             <span className="font-semibold text-sm">Laporan WA</span>
+          </Link>
+
+          <Link href="/admin/romi" className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition-colors">
+            <TrendingUp className="h-5 w-5" />
+            <span className="font-semibold text-sm">ROMI & Atribusi</span>
           </Link>
 
           <Link href="/admin/institutions" className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-slate-800 hover:text-white transition-colors">
