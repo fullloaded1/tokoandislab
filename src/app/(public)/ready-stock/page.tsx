@@ -27,7 +27,7 @@ export const metadata = {
 import { getGroupedProducts, serializeProductDecimals } from "@/lib/products";
 import { getReadyStockSummary } from "@/lib/readyStock";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 // ---------------------------------------------------------------------------
 // Tier classification by price range (in IDR)

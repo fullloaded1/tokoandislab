@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
+import { SEO_CONSTANTS } from '@/constants/seo';
+import { money } from '@/lib/money';
 
 function escapeXml(unsafe: string) {
   if (!unsafe) return '';
@@ -22,16 +24,16 @@ export async function GET() {
       },
     });
 
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tokoandislab.com';
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || SEO_CONSTANTS.siteUrl;
 
     const itemsXml = products.map((product) => {
       // Calculate stock
       const totalStock = product.variants.reduce((acc, v) => acc + (v.stock || 0), 0);
       const availability = totalStock > 0 ? 'in_stock' : 'out_of_stock';
       
-      // Format price (must have 2 decimal places for Google Shopping)
-      const priceNum = product.price ? Number(product.price.toString()) : 0;
-      const formattedPrice = `${priceNum.toFixed(2)} IDR`;
+      // Format price (must have 2 decimal places for Google Shopping) using Decimal
+      const priceDec = money.toDecimal(product.price ?? 0);
+      const formattedPrice = `${priceDec.toFixed(2)} IDR`;
       
       const imageUrl = product.image?.startsWith('http') 
         ? product.image 

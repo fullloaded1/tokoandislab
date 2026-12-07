@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { prisma } from "@/lib/db";
 import ProductDetailClient from "./ProductDetailClient";
 import type { Metadata } from "next";
@@ -83,7 +84,7 @@ export async function generateMetadata(
     description,
     openGraph: {
       title,
-      description: product.description,
+      description,
       images: [
         {
           url: product.image,
@@ -96,7 +97,7 @@ export async function generateMetadata(
     twitter: {
       card: "summary_large_image",
       title,
-      description: product.description,
+      description,
       images: [product.image],
     },
     alternates: {
@@ -364,6 +365,39 @@ export default async function ProductDetailPage(
                 <p className="text-sm text-slate-600">{faq.answer}</p>
               </div>
             ))}
+          </div>
+
+          {/* 4. Internal Links Pengadaan & Solusi Terkait (Crawl Depth & AEO) */}
+          <div className="bg-blue-50/60 border border-blue-100 rounded-xl p-4 mb-6">
+            <h3 className="font-bold text-slate-900 text-sm mb-2">
+              Referensi Pengadaan &amp; Solusi Terkait
+            </h3>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <Link
+                href="/ready-stock"
+                className="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 transition-colors"
+              >
+                Katalog Ready Stock
+              </Link>
+              <Link
+                href="/solusi/alternatif-alat-lab"
+                className="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 transition-colors"
+              >
+                Alternatif Hemat CAPEX
+              </Link>
+              <Link
+                href="/pemerintah"
+                className="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 transition-colors"
+              >
+                Pengadaan PKP &amp; SPJ 11%
+              </Link>
+              <Link
+                href="/kalkulator-lab"
+                className="px-3 py-1.5 rounded-lg bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 transition-colors"
+              >
+                Kalkulator Lab
+              </Link>
+            </div>
           </div>
 
           {/* 5. Diperbarui */}

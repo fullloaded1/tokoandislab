@@ -126,6 +126,22 @@ const nextConfig: NextConfig = {
         destination: '/katalog',
         permanent: true,
       },
+      // 301 Redirects untuk parent segment yang tidak punya index page (cegah 404 crawler)
+      {
+        source: '/promo',
+        destination: '/promo-akhir-tahun',
+        permanent: true,
+      },
+      {
+        source: '/wilayah',
+        destination: '/katalog',
+        permanent: true,
+      },
+      {
+        source: '/solusi',
+        destination: '/solusi/paket-pengadaan',
+        permanent: true,
+      },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'andislabs.com' }],

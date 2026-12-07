@@ -10,6 +10,8 @@ const BRAND_CANONICAL_MAP: Record<string, string> = {
   "lovibond": "/lovibond",
   "milwaukee": "/milwaukee",
   "aczet": "/aczet",
+  "infitek": "/infitek",
+  "taitec": "/taitec",
 };
 
 export async function generateMetadata(

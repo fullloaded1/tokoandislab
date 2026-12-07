@@ -4,7 +4,7 @@ import { SEO_CONSTANTS } from '@/constants/seo';
 
 const BASE_URL = SEO_CONSTANTS.siteUrl;
 // Gunakan tanggal rilis nyata untuk halaman statis (hindari new Date() per request agar sinyal lastmod dipercaya Googlebot)
-const STATIC_LAST_MOD = new Date('2026-11-23T00:00:00+07:00');
+const STATIC_LAST_MOD = new Date('2026-12-07T00:00:00+07:00');
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1. Fetch all products
