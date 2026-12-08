@@ -8,7 +8,7 @@ import WaLinkCTA from "@/components/WaLinkCTA";
 import CatalogDownloadLink from "@/components/CatalogDownloadLink";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BookOpen, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, Calendar, FileText, Package, ShieldCheck, Zap } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { CATEGORY_LABELS, type Category, getGroupedProducts, serializeProductDecimals } from "@/lib/products";
 
@@ -37,9 +37,8 @@ export const metadata = {
   },
 };
 
-const categoryOrder: Category[] = [
-  "lovibond", "daihan-labtech", "pyrex", "andislab-custom", "general-equipment",
-  "aczet", "aelab", "labex", "milwaukee", "taitec", "yamato"
+const exclusiveCategories: Category[] = [
+  "lovibond", "daihan-labtech", "pyrex", "andislab-custom", "general-equipment"
 ];
 
 const categoryLogos: Record<Category, string> = {
@@ -61,50 +60,47 @@ export default async function HomePage() {
   let latestArticles: any[] = [];
 
   try {
-    allProducts = (await prisma.product.findMany({
-      select: {
-        id: true,
-        slug: true,
-        name: true,
-        category: true,
-        categoryLabel: true,
-        brand: true,
-        model: true,
-        subcategory: true,
-        image: true,
-        description: true,
-        price: true,
-        isReadyStock: true,
-        isRequestPricing: true,
-        variants: true,
-      },
-    })).map(serializeProductDecimals);
+    const [fetchedProducts, fetchedArticles] = await Promise.all([
+      prisma.product.findMany({
+        where: {
+          OR: [
+            { isReadyStock: true },
+            { category: { in: exclusiveCategories } },
+          ],
+        },
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          category: true,
+          categoryLabel: true,
+          brand: true,
+          model: true,
+          subcategory: true,
+          image: true,
+          description: true,
+          price: true,
+          isReadyStock: true,
+          isRequestPricing: true,
+          variants: true,
+        },
+      }),
+      (prisma as any).article.findMany({
+        where: { published: true },
+        orderBy: { createdAt: "desc" },
+        take: 3,
+      }),
+    ]);
 
-    latestArticles = await (prisma as any).article.findMany({
-      where: { published: true },
-      orderBy: { createdAt: "desc" },
-      take: 3,
-    });
+    allProducts = fetchedProducts.map(serializeProductDecimals);
+    latestArticles = fetchedArticles;
   } catch (error) {
     console.error("HomePage: Failed to fetch data from database", error);
   }
-  
-  // Pick one from each category for the hero slider
-  const featuredSliderProducts = [
-    allProducts.find((p: any) => p.category === "lovibond"),
-    allProducts.find((p: any) => p.category === "daihan-labtech"),
-    allProducts.find((p: any) => p.category === "andislab-custom"),
-    allProducts.find((p: any) => p.category === "pyrex"),
-  ].filter(Boolean) as any[];
 
   // Filter Ready Stock products and group them, then sort by price ascending (cheapest first)
   const readyStockProducts = getGroupedProducts(allProducts.filter((p: any) => p.isReadyStock))
     .sort((a: any, b: any) => Number(a.price || 0) - Number(b.price || 0));
-
-  // Only show the 5 exclusive categories on the homepage
-  const exclusiveCategories: Category[] = [
-    "lovibond", "daihan-labtech", "pyrex", "andislab-custom", "general-equipment"
-  ];
 
   // Group exclusive products by category — hanya PO (bukan ready stock)
   const productsByCategory = exclusiveCategories.map((cat) => {
@@ -171,10 +167,11 @@ export default async function HomePage() {
                       className="inline-flex items-center gap-1.5 text-[0.65rem] font-black uppercase tracking-widest text-white px-3 py-1.5 rounded-full"
                       style={{ background: "linear-gradient(90deg, #2563eb, #06b6d4)" }}
                     >
-                      🔥 Promo Akhir Tahun 2026
+                      Promo Akhir Tahun 2026
                     </span>
                     <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-slate-200 text-xs font-semibold px-3 py-1 rounded-full">
-                      🗓️ 30 Okt – 30 Des 2026
+                      <Calendar className="h-3.5 w-3.5 text-cyan-300" />
+                      30 Okt – 30 Des 2026
                     </span>
                   </div>
                   <div>
@@ -188,13 +185,16 @@ export default async function HomePage() {
                   {/* 3 offer pills */}
                   <div className="flex flex-wrap gap-2 pt-1">
                     <span className="inline-flex items-center gap-1.5 bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-bold px-3 py-1.5 rounded-full">
-                      📦 35 Unit Ready Stock Gudang
+                      <Package className="h-3.5 w-3.5 text-cyan-300" />
+                      35 Unit Ready Stock Gudang
                     </span>
                     <span className="inline-flex items-center gap-1.5 bg-blue-500/20 border border-blue-400/40 text-blue-200 text-xs font-bold px-3 py-1.5 rounded-full">
-                      📑 Dokumen SPJ &amp; BAST Lengkap
+                      <FileText className="h-3.5 w-3.5 text-blue-300" />
+                      Dokumen SPJ &amp; BAST Lengkap
                     </span>
                     <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-3 py-1.5 rounded-full">
-                      ⚡ SPH Resmi 1x24 Jam
+                      <Zap className="h-3.5 w-3.5 text-emerald-300" />
+                      SPH Resmi 1x24 Jam
                     </span>
                   </div>
                 </div>

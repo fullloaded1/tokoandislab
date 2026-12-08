@@ -29,7 +29,7 @@
 
 ## Halaman Penting
 
-- [Katalog Produk](https://www.andislab.com/katalog): Daftar lengkap 2.000+ produk alat laboratorium dengan filter kategori dan brand.
+- [Katalog Produk](https://www.andislab.com/katalog): Daftar lengkap 1.000+ produk alat laboratorium dengan filter kategori dan brand.
 - [Ready Stock Anti-Indent](https://www.andislab.com/ready-stock): Katalog instrumen ready stock dengan klasifikasi Tier A/B/C/D siap kirim cepat.
 - [Kalkulator Lab Online](https://www.andislab.com/kalkulator-lab): Alat interaktif perhitungan rumus pengenceran larutan (C1V1 = C2V2), molaritas massa, dan estimasi kapasitas autoclave.
 - [Panduan Alternatif Alat Lab](https://www.andislab.com/solusi/alternatif-alat-lab): Benchmarking TCO dan komparasi instrumen presisi bebas indent (Daihan vs Memmert, Aczet vs Mettler, Lovibond vs Hach).
@@ -45,6 +45,6 @@
 
 - **WhatsApp Konsultasi Sales:** 0819-9157-5096 (Setiap hari Senin–Minggu, 08:00–17:00 WIB)
 - **Telepon Kantor:** 021-38740154
-- **Email Penawaran:** cs@andislabs.com / sales@andislab.com
+- **Email Penawaran:** sales@andislab.com
 - **Kantor & Gudang:** Jl. Raya Mayor Oking Jaya Atmaja No.112, Cirimekar, Kec. Cibinong, Kabupaten Bogor, Jawa Barat 16918
 - **Website:** https://www.andislab.com

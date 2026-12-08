@@ -134,36 +134,25 @@ export default async function ProductDetailPage(
       }
     }),
     prisma.product.findMany({
-      where: { 
-        category: product.category,
-        subcategory: product.subcategory,
-        NOT: { id: product.id }
+      where: {
+        NOT: { id: product.id },
+        OR: [
+          { category: product.category, subcategory: product.subcategory },
+          { category: product.category },
+        ],
       },
       include: { variants: true },
-      take: 3,
+      take: 12,
     }).then((prods: any[]) => prods.map(serializeProductDecimals))
   ]);
 
-  let relatedProducts = relatedProductsBase;
+  // Prioritize same subcategory first, then same category
+  let relatedProducts = [
+    ...relatedProductsBase.filter((p: any) => p.subcategory === product.subcategory),
+    ...relatedProductsBase.filter((p: any) => p.subcategory !== product.subcategory),
+  ].slice(0, 3);
 
-  // If we don't have enough from the same subcategory, fallback to the same category
-  if (relatedProducts.length < 3) {
-    const additionalProducts = (await prisma.product.findMany({
-      where: {
-        category: product.category,
-        NOT: {
-          id: {
-            in: [product.id, ...relatedProducts.map((p: any) => p.id)]
-          }
-        }
-      },
-      include: { variants: true },
-      take: 3 - relatedProducts.length,
-    })).map(serializeProductDecimals);
-    relatedProducts = [...relatedProducts, ...additionalProducts];
-  }
-
-  // If STILL less than 3, grab ANY products just to fill the bundle UI
+  // If STILL less than 3 (e.g. small category), grab fallback products
   if (relatedProducts.length < 3) {
     const fallbackProducts = (await prisma.product.findMany({
       where: {
@@ -253,13 +242,6 @@ export default async function ProductDetailPage(
             },
             sku: initialVariant?.sku || product.slug,
             offers: offers,
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: "4.9",
-              reviewCount: "520",
-              bestRating: "5",
-              worstRating: "1",
-            },
             dateModified: new Date(product.updatedAt).toISOString()
           }),
         }}

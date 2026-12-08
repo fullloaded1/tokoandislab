@@ -3,6 +3,8 @@ import {
   parseUtmChannelFromText,
   buildChannelAttributionSummaries,
   computeDashboardRomi,
+  parseRomiRange,
+  getRomiSinceDate,
 } from './romiDashboard';
 
 describe('romiDashboard attribution & ROMI aggregation', () => {
@@ -108,5 +110,18 @@ describe('romiDashboard attribution & ROMI aggregation', () => {
       'PROFITABLE'
     );
     expect(romi.totals.grossRevenue).toBe('115000000.75');
+  });
+
+  it('parses ROMI date ranges and calculates lower-bound dates deterministically', () => {
+    expect(parseRomiRange(undefined)).toBe('30d');
+    expect(parseRomiRange('invalid')).toBe('30d');
+    expect(parseRomiRange('7d')).toBe('7d');
+    expect(parseRomiRange('90d')).toBe('90d');
+    expect(parseRomiRange('all')).toBe('all');
+
+    const nowMs = Date.UTC(2026, 11, 8, 0, 0, 0);
+    expect(getRomiSinceDate('all', nowMs)).toBeUndefined();
+    expect(getRomiSinceDate('7d', nowMs)?.toISOString()).toBe('2026-12-01T00:00:00.000Z');
+    expect(getRomiSinceDate('30d', nowMs)?.toISOString()).toBe('2026-11-08T00:00:00.000Z');
   });
 });

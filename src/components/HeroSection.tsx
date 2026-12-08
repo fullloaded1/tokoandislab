@@ -247,12 +247,7 @@ const features = [
   },
 ];
 
-interface HeroSectionProps {
-  featuredProducts?: any[];
-  promoBanner?: any;
-}
-
-export default function HeroSection({}: HeroSectionProps) {
+export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);

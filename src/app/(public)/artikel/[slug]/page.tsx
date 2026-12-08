@@ -604,7 +604,11 @@ export default async function ArticleDetailPage(
             "@type": "BlogPosting",
             headline: article.title,
             description: article.excerpt || "",
-            image: article.image || "",
+            image: article.image
+              ? article.image.startsWith("http")
+                ? article.image
+                : `https://www.andislab.com${article.image}`
+              : "https://www.andislab.com/logo.png",
             datePublished: article.createdAt.toISOString(),
             dateModified: article.updatedAt.toISOString(),
             author: {

@@ -2,6 +2,8 @@ import { prisma } from '@/lib/db';
 import {
   buildChannelAttributionSummaries,
   computeDashboardRomi,
+  getRomiSinceDate,
+  parseRomiRange,
   parseUtmChannelFromText,
 } from '@/lib/romiDashboard';
 import { calculateBreakEvenRoas } from '@/lib/romi';
@@ -10,9 +12,19 @@ import RomiClient from './RomiClient';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminRomiPage() {
+export default async function AdminRomiPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ range?: string }>;
+}) {
+  const { range } = await searchParams;
+  const activeRange = parseRomiRange(range);
+  const sinceDate = getRomiSinceDate(activeRange);
+  const dateFilter = sinceDate ? { createdAt: { gte: sinceDate } } : undefined;
+
   const [waLogs, inquiries, directOrders] = await Promise.all([
     prisma.whatsAppLog.findMany({
+      where: dateFilter,
       orderBy: { createdAt: 'desc' },
       select: {
         id: true,
@@ -26,6 +38,7 @@ export default async function AdminRomiPage() {
       },
     }),
     prisma.inquiry.findMany({
+      where: dateFilter,
       orderBy: { createdAt: 'desc' },
       select: {
         id: true,
@@ -45,6 +58,7 @@ export default async function AdminRomiPage() {
       where: {
         quotationId: null,
         status: { in: ['PAID', 'PROCESSING', 'SHIPPED', 'COMPLETED'] },
+        ...(dateFilter ?? {}),
       },
       orderBy: { createdAt: 'desc' },
       select: {
@@ -113,6 +127,7 @@ export default async function AdminRomiPage() {
         initialRomi={initialRomi}
         initialBreakEvenRoas={initialBreakEvenRoas}
         recentLeads={recentAttributedLeads}
+        activeRange={activeRange}
       />
     </div>
   );

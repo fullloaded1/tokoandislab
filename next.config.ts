@@ -45,10 +45,8 @@ const nextConfig: NextConfig = {
             value: "DENY",
           },
           {
-            // Mulai 1 hari; setelah verifikasi tidak ada masalah akses,
-            // naikkan ke max-age=63072000; includeSubDomains; preload
             key: "Strict-Transport-Security",
-            value: "max-age=86400",
+            value: "max-age=31536000; includeSubDomains",
           },
           {
             key: "Cross-Origin-Opener-Policy",
@@ -129,6 +127,11 @@ const nextConfig: NextConfig = {
       // 301 Redirects untuk parent segment yang tidak punya index page (cegah 404 crawler)
       {
         source: '/promo',
+        destination: '/promo-akhir-tahun',
+        permanent: true,
+      },
+      {
+        source: '/promo/milenian',
         destination: '/promo-akhir-tahun',
         permanent: true,
       },

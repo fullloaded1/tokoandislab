@@ -32,7 +32,8 @@ export async function GET() {
       const availability = totalStock > 0 ? 'in_stock' : 'out_of_stock';
       
       // Format price (must have 2 decimal places for Google Shopping) using Decimal
-      const priceDec = money.toDecimal(product.price ?? 0);
+      const rawPrice = product.variants?.[0]?.price ?? product.price ?? 0;
+      const priceDec = money.toDecimal(rawPrice);
       const formattedPrice = `${priceDec.toFixed(2)} IDR`;
       
       const imageUrl = product.image?.startsWith('http') 
@@ -73,6 +74,7 @@ ${itemsXml}
     return new NextResponse(xml, {
       headers: {
         'Content-Type': 'application/xml',
+        'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
       },
     });
   } catch (error) {

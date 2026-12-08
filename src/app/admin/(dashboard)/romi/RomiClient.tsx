@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import Link from 'next/link';
+import { useEffect, useState, useTransition } from 'react';
 import {
   TrendingUp,
   DollarSign,
@@ -28,7 +29,17 @@ interface RomiClientProps {
   initialRomi: AggregatedRomiResult;
   initialBreakEvenRoas: Record<string, string>;
   recentLeads: RecentAttributedLead[];
+  activeRange: '7d' | '30d' | '90d' | 'all';
 }
+
+const ROMI_STORAGE_KEY = 'andislab_romi_overrides_v1';
+
+const RANGE_OPTIONS: Array<{ value: '7d' | '30d' | '90d' | 'all'; label: string }> = [
+  { value: '7d', label: '7 Hari' },
+  { value: '30d', label: '30 Hari' },
+  { value: '90d', label: '90 Hari' },
+  { value: 'all', label: 'Semua' },
+];
 
 function formatIdrDisplay(decimalStr: string): string {
   const clean = (decimalStr || '0').trim();
@@ -61,6 +72,7 @@ export default function RomiClient({
   initialRomi,
   initialBreakEvenRoas,
   recentLeads,
+  activeRange,
 }: RomiClientProps) {
   const [romi, setRomi] = useState<AggregatedRomiResult>(initialRomi);
   const [breakEvenMap, setBreakEvenMap] = useState<Record<string, string>>(initialBreakEvenRoas);
@@ -74,19 +86,74 @@ export default function RomiClient({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  useEffect(() => {
+    setRomi(initialRomi);
+    setBreakEvenMap(initialBreakEvenRoas);
+
+    try {
+      const raw = window.localStorage.getItem(ROMI_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as Record<string, { adSpend?: string; grossMarginPercent?: string }>;
+      const merged: Record<string, { adSpend: string; grossMarginPercent: string }> = {};
+      let hasCustomValue = false;
+
+      for (const s of summaries) {
+        const entry = saved[s.channel];
+        const adSpend = entry?.adSpend ?? '0';
+        const grossMarginPercent = entry?.grossMarginPercent ?? '25';
+        if (adSpend !== '0' || grossMarginPercent !== '25') {
+          hasCustomValue = true;
+        }
+        merged[s.channel] = { adSpend, grossMarginPercent };
+      }
+
+      setOverrides(merged);
+      if (hasCustomValue && summaries.length > 0) {
+        const payload: ChannelOverride[] = summaries.map((s) => ({
+          channel: s.channel,
+          adSpend: merged[s.channel]?.adSpend || '0',
+          grossMarginPercent: merged[s.channel]?.grossMarginPercent || '25',
+        }));
+        startTransition(async () => {
+          try {
+            const res = await recalculateRomiAction({ summaries, overrides: payload });
+            setRomi(res.romi);
+            setBreakEvenMap(res.breakEvenRoasByChannel);
+          } catch {
+            // Keep initial SSR numbers if auto-recalculation fails
+          }
+        });
+      }
+    } catch {
+      // Ignore malformed localStorage
+    }
+  }, [initialBreakEvenRoas, initialRomi, summaries]);
+
+  const persistOverrides = (next: Record<string, { adSpend: string; grossMarginPercent: string }>) => {
+    try {
+      window.localStorage.setItem(ROMI_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota errors
+    }
+  };
+
   const handleFieldChange = (
     channel: string,
     field: 'adSpend' | 'grossMarginPercent',
     value: string
   ) => {
     const sanitized = value.replace(/[^0-9.]/g, '');
-    setOverrides((prev) => ({
-      ...prev,
-      [channel]: {
-        ...(prev[channel] ?? { adSpend: '0', grossMarginPercent: '25' }),
-        [field]: sanitized,
-      },
-    }));
+    setOverrides((prev) => {
+      const next = {
+        ...prev,
+        [channel]: {
+          ...(prev[channel] ?? { adSpend: '0', grossMarginPercent: '25' }),
+          [field]: sanitized,
+        },
+      };
+      persistOverrides(next);
+      return next;
+    });
   };
 
   const handleRecalculate = () => {
@@ -117,15 +184,32 @@ export default function RomiClient({
             Analisis Return on Marketing Investment (Decimal precision) dari WhatsAppLog, Inquiry RFQ, dan Direct Checkout.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleRecalculate}
-          disabled={isPending}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors"
-        >
-          <RefreshCw className={`h-4 w-4 ${isPending ? 'animate-spin' : ''}`} />
-          {isPending ? 'Menghitung...' : 'Hitung Ulang ROMI'}
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+            {RANGE_OPTIONS.map((opt) => (
+              <Link
+                key={opt.value}
+                href={`/admin/romi?range=${opt.value}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                  activeRange === opt.value
+                    ? 'bg-slate-900 text-white'
+                    : 'text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                {opt.label}
+              </Link>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={handleRecalculate}
+            disabled={isPending}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors"
+          >
+            <RefreshCw className={`h-4 w-4 ${isPending ? 'animate-spin' : ''}`} />
+            {isPending ? 'Menghitung...' : 'Hitung Ulang ROMI'}
+          </button>
+        </div>
       </div>
 
       {errorMsg && (

@@ -1,10 +1,11 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { SEO_CONSTANTS } from "@/constants/seo";
 import { serializeProductDecimals } from "@/lib/products";
 import { getReadyStockSummary } from "@/lib/readyStock";
+import { money } from "@/lib/money";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     // Fetch all products that should be in the feed
     const products = await prisma.product.findMany({
@@ -33,14 +34,15 @@ export async function GET(req: NextRequest) {
       const availableStock = initialVariant ? initialVariant.stock - initialVariant.reservedStock : 0;
       
       const availability = availableStock > 0 ? "in_stock" : (product.isReadyStock ? "out_of_stock" : "preorder");
-      const price = (!product.isRequestPricing && initialVariant?.price) ? `${initialVariant.price} IDR` : "";
-      
-      // Only include products with price in merchant center feed by default, or just include them without price (Google might complain).
-      // Let's include them, but skip price tag if empty
+      const rawPrice = !product.isRequestPricing ? (initialVariant?.price ?? product.price) : null;
+      const price = rawPrice && money.toDecimal(rawPrice).gt(0)
+        ? `${money.toDecimal(rawPrice).toFixed(2)} IDR`
+        : "";
+      const hasIdentifier = Boolean(product.brand || product.model);
       
       xml += `
     <item>
-      <g:id>${product.slug}</g:id>
+      <g:id>${encodeXML(product.id)}</g:id>
       <g:title>${encodeXML(product.name)}</g:title>
       <g:description>${encodeXML(product.description.substring(0, 500))}</g:description>
       <g:link>${link}</g:link>
@@ -50,6 +52,7 @@ export async function GET(req: NextRequest) {
       ${price ? `<g:price>${price}</g:price>` : ''}
       <g:brand>${encodeXML(product.brand || product.categoryLabel)}</g:brand>
       ${product.model ? `<g:mpn>${encodeXML(product.model)}</g:mpn>` : ''}
+      <g:identifier_exists>${hasIdentifier ? 'yes' : 'no'}</g:identifier_exists>
     </item>`;
     }
 

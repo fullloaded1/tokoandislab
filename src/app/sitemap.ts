@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/ready-stock', changeFrequency: 'daily', priority: 0.9 },
     { path: '/pemerintah', changeFrequency: 'weekly', priority: 0.85 },
     { path: '/artikel', changeFrequency: 'daily', priority: 0.8 },
+    { path: '/inquiry', changeFrequency: 'weekly', priority: 0.85 },
     { path: '/tentang', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/solusi/manufaktur', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/solusi/farmasi', changeFrequency: 'weekly', priority: 0.8 },

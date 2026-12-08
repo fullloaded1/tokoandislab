@@ -238,3 +238,24 @@ export function computeDashboardRomi(
 
   return aggregateCampaignRomi(inputs);
 }
+
+export type RomiRange = '7d' | '30d' | '90d' | 'all';
+
+/**
+ * Parse a query string range into a supported ROMI window (defaults to '30d').
+ */
+export function parseRomiRange(raw?: string): RomiRange {
+  if (raw === '7d' || raw === '30d' || raw === '90d' || raw === 'all') {
+    return raw;
+  }
+  return '30d';
+}
+
+/**
+ * Compute the lower-bound UTC Date for a given ROMI range, or undefined for 'all'.
+ */
+export function getRomiSinceDate(range: RomiRange, nowMs = Date.now()): Date | undefined {
+  if (range === 'all') return undefined;
+  const days = range === '7d' ? 7 : range === '90d' ? 90 : 30;
+  return new Date(nowMs - days * 24 * 60 * 60 * 1000);
+}
